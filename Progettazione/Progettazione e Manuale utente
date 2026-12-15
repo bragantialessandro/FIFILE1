@@ -1,0 +1,125 @@
+# Progettazione e Manuale Utente (`FIFile_v1`)
+
+## 1. Progettazione
+
+### 1.1 Panoramica e Architettura del Sistema
+
+**FIFile_v1** è un'applicazione desktop sviluppata in **Java***  per la simulazione del campionato di promozione umbra 26/27 (16 squadre, girone all'italiana andata/ritorno su 30 giornate con fase finale Playoff e Playout).
+
+L'architettura adotta una separazione tra:
+
+* **Classi POJO:** Classi `Squadra`, `Partita` e `StatoStagione` per la rappresentazione dello stato .
+* **Deserializzazione/ Serializzazione:** Libreria **Google Gson** per il deserializzare di input JSON (`Squadre.json`, `Calendario.json`) e l'esportazione (serializzazione) dello stato completo della stagione.
+* **Interfaccia:** Classe `FormCampionato`, che gestisce gli eventi GUI, l'algoritmo di simulazione probabilistica ela grafica della classifica.
+
+---
+
+### 1.2 Struttura dei Dati (Package `fifile_v1`)
+
+#### Classe `Squadra`
+
+Rappresenta la singola società partecipante al torneo e le relative statistiche aggiornate:
+
+* `id` (`String`): Identificativo univoco della squadra.
+* `nome` (`String`): Denominazione ufficiale.
+* `stemma` (`String`): Riferimento al file immagine.
+* `forza` (`int`): Valore numerico che indica la competitività tecnica (default `75` se non valorizzato).
+* `punti`, `giocate`, `vinte`, `pareggiate`, `perse`, `golFatti`, `golSubiti` (`int`): Statistiche stagionali.
+
+#### Classe `Partita`
+
+Rappresenta un singolo incontro del calendario:
+
+* `giornata` (`String`): Numero della giornata (da `"1"` a `"30"`).
+* `idCasa`, `squadraCasa`, `idOspite`, `squadraOspite` (`String`): Riferimenti alle due formazioni.
+* `golCasa`, `golOspite` (`int`): Risultato dell'incontro.
+* `giocata` (`boolean`): Flag che indica se l'incontro è già stato disputato.
+
+#### Classe `StatoStagione`
+
+Contenitore globale dello stato della simulazione (oggetto serializzato in fase di salvataggio):
+
+* `cartellaLoghi` (`String`): Directory locale degli stemmi (`"Promozione"`).
+* `giornataAttuale` (`int`): Indice della prossima giornata da simulare (inizializzato a `1`).
+* `idSquadraScelta`, `nomeSquadraScelta` (`String`): Riferimenti alla squadra selezionata dall'utente.
+* `ultimaPartita` (`Partita`): Ultimo match giocato dalla squadra selezionata.
+* `classifica` (`ArrayList<Squadra>`): Elenco delle squadre ordinate per classifica.
+* `calendario` (`ArrayList<Partita>`): Elenco completo delle 240 partite (30 giornate × 8 match).
+
+---
+
+### 1.3 Algoritmi e Logica Applicativa
+
+#### A. Calcolo dei Gol (`calcolaGol`)
+
+La simulazione di ogni singolo match si basa su un modello probabilistico a 5 tentativi (iterazioni) influenzato dal divario tecnico e dal fattore campo:
+$$\text{mediaGol} = 1.3 + (\text{forzaMia} - \text{forzaAvversario}) \times 0.04 + (\text{inCasa} ? 0.25 : 0)$$
+
+* Viene imposto un valore minimo di soglia pari a `0.3` per garantire imprevedibilità.
+* Per 5 iterazioni viene estratto un numero casuale (`Math.random()`); se inferiore a $\text{mediaGol} / 5.0$, viene assegnato un gol.
+
+#### B. Ordinamento Classifica (`calcolaClassifica`)
+
+Ad ogni giornata i punteggi vengono ricalcolati da zero scansionando tutte le partite con `giocata == true` (3 punti per vittoria, 1 per pareggio, 0 per sconfitta). L'ordinamento avviene tramite `Comparator` secondo i seguenti criteri:
+
+1. **Punti totali** (decrescente).
+2. **Differenza reti** ($\text{GF} - \text{GS}$, decrescente) in caso di parità punti.
+
+#### C. Verdetti di Fine Stagione (`gestisciFineCampionato`)
+
+Al termine della 30ª giornata, in base al piazzamento della squadra scelta dall'utente (su 16 partecipanti):
+
+* **1° posto:** Promozione diretta.
+* **2° – 5° posto:** Accesso ai **Playoff** (Semifinali 2ª vs 5ª e 3ª vs 4ª in gara secca; Finale in casa della meglio piazzata; in caso di pareggio passa la squadra di casa).
+* **6° – 12° posto:** Salvezza diretta.
+* **13° – 15° posto:** Accesso ai **Playout** (Turno 1: 14ª vs 15ª; Finale: 13ª vs vincente Turno 1; in caso di pareggio si salva la squadra di casa).
+* **16° posto:** Retrocessione diretta.
+
+---
+
+## 2. Manuale Utente
+
+### 2.1 Requisiti di Sistema e Struttura Cartelle
+
+Per il corretto funzionamento dell'applicazione assicurarsi che nella cartella di esecuzione siano presenti:
+
+* Libreria `gson` nelle librerie.
+* File `Calendario.json` (caricato automaticamente all'avvio se presente nella directory radice).
+* File `Squadre.json` (contenente l'array JSON delle 16 squadre con `id`, `nome` e `forza`).
+* Cartella `Promozione` contenente gli stemmi delle squadre in formato PNG nominati esattamente come nel JSON (es. `Citta di Castello.png`).
+
+---
+
+### 2.2 Guida all'Interfaccia Grafica
+
+La finestra principale è suddivisa in tre pannelli:
+
+1. **Pannello Controlli (in alto a sinistra):**
+   * **Menu a tendina squadre:** Consente di selezionare la squadra da seguire durante il campionato.
+   * **Inizia:** Azzera tutti i risultati e riporta il campionato alla Giornata 1.
+   * **ProssimaPartita:** Simula tutte le partite della giornata corrente e aggiorna la classifica.
+   * **carica file:** Apre una finestra di dialogo per importare il file JSON delle squadre (`Squadre.json`).
+   * **salva percorso:** Esporta l'intero stato attuale della stagione in un nuovo file `.json`.
+   * **Riquadro Logo:** Mostra lo stemma della squadra selezionata.
+2. **Pannello Risultato Giornata (in alto a destra):**
+   * Visualizza gli stemmi delle due sfidanti, il risultato dell'ultima partita giocata dalla squadra selezionata e il numero della giornata disputata.
+3. **Pannello Classifica (in basso):**
+   * Tabella aggiornata in tempo reale con le colonne: `Pos`, `Squadra`, `Pt`, `G`, `V`, `N`, `P`, `GF`, `GS`.
+   * La squadra selezionata è evidenziata in **grassetto** con il simbolo `➤`.
+   * **Legenda colori:**
+     * **Blu:** 1° posto (Promozione diretta).
+     * **Verde:** 2°–5° posto (Zona Playoff).
+     * **Arancione:** 13°–15° posto (Zona Playout).
+     * **Rosso:** 16° posto (Retrocessione).
+
+---
+
+### 2.3 Procedura Operativa Step-by-Step
+
+1. **Avvio e Caricamento Dati:** Avviare l'applicazione. Cliccare su **carica file** e selezionare `Squadre.json` (il file `Calendario.json` verrà caricato automaticamente).
+2. **Scelta della Squadra:** Selezionare la propria squadra dal menu a tendina in alto a sinistra.
+3. **Simulazione:** Cliccare ripetutamente su **ProssimaPartita** per avanzare giornata dopo giornata fino alla 30ª giornata.
+4. **Fase Finale:** Al termine della 30ª giornata, se la squadra scelta rientra in zona Playoff o Playout, appariranno finestre di dialogo con l'esito degli spareggi.
+5. **Salvataggio o Riavvio:** Cliccare su **salva percorso** per salvare i progressi su disco oppure su **Inizia** per ricominciare il torneo da zero.
+
+

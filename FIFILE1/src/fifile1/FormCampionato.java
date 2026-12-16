@@ -518,7 +518,6 @@ private int cercaPosizione(String nomeSquadra) {
 //fine issue #12
 //inizio issue #13
 private void aggiornaSchermo() {
-    // 1. Riempie la tabella della classifica
     javax.swing.table.DefaultTableModel modello = (javax.swing.table.DefaultTableModel) tblClassifica.getModel();
     modello.setRowCount(0);
 
@@ -535,10 +534,8 @@ private void aggiornaSchermo() {
     adattaLarghezzaColonne();
     coloraRigheClassifica();
 
-    // 2. Numero della giornata
     lblNumeroGiornata.setText("Giornata N: " + stagione.giornataAttuale);
 
-    // 3. Ultima partita della squadra scelta
     Partita p = stagione.ultimaPartita;
     if (p != null) {
         mostraStemma(p.squadraCasa, lblLogoCasa);
@@ -549,7 +546,6 @@ private void aggiornaSchermo() {
 }
 
 private void adattaLarghezzaColonne() {
-    // POS, SQUADRA, PT, G, V, N, P, GF, GS
     int[] larghezze = {50, 220, 50, 50, 50, 50, 50, 50, 50};
     for (int i = 0; i < larghezze.length; i++) {
         tblClassifica.getColumnModel().getColumn(i).setPreferredWidth(larghezze[i]);
@@ -583,14 +579,12 @@ private void coloraRigheClassifica() {
             setBackground(sfondo);
             setForeground(testo);
 
-            // Il nome è a sinistra, i numeri al centro
             if (colonna == 1) {
                 setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
             } else {
                 setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
             }
 
-            // Grassetto sulla riga della squadra scelta (quella con ➤)
             Object nome = tabella.getValueAt(riga, 1);
             if (nome != null && nome.toString().startsWith("➤")) {
                 setFont(tabella.getFont().deriveFont(java.awt.Font.BOLD));

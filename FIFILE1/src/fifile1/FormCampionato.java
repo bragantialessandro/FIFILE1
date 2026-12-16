@@ -331,7 +331,46 @@ private boolean deserializzaCalendario(String percorso) {
     }
 }
 //fine issue #9
+//inizio issue #10
+private void popolaTendinaSquadre() {
+    cmbSquadre.removeAllItems();
+    for (Squadra s : stagione.classifica) {
+        cmbSquadre.addItem(s.nome);
+    }
+    if (cmbSquadre.getSelectedItem() != null) {
+        String prima = cmbSquadre.getSelectedItem().toString();
+        impostaSquadraScelta(prima);
+        mostraStemma(prima, lblLogoSquadraScelta);
+    }
+}
 
+private void impostaSquadraScelta(String nomeScelto) {
+    stagione.nomeSquadraScelta = nomeScelto;
+    for (Squadra s : stagione.classifica) {
+        if (s.nome.equals(nomeScelto)) {
+            stagione.idSquadraScelta = s.id;
+            break;
+        }
+    }
+}
+
+private void mostraStemma(String nomeSquadra, javax.swing.JLabel etichetta) {
+    // Prova nella cartella del progetto, poi in quella sopra
+    String percorso = stagione.cartellaLoghi + "/" + nomeSquadra + ".png";
+    javax.swing.ImageIcon icona = new javax.swing.ImageIcon(percorso);
+    if (icona.getIconWidth() <= 0) {
+        icona = new javax.swing.ImageIcon("../" + percorso);
+    }
+
+    if (icona.getIconWidth() > 0) {
+        java.awt.Image img = icona.getImage().getScaledInstance(90, 90, java.awt.Image.SCALE_SMOOTH);
+        etichetta.setIcon(new javax.swing.ImageIcon(img));
+    } else {
+        etichetta.setIcon(null);
+        etichetta.setText(nomeSquadra); // immagine non trovata: mostra il nome
+    }
+}
+//fine issue #10
 
     
     

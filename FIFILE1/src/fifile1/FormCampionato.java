@@ -594,7 +594,57 @@ private void coloraRigheClassifica() {
     });
 }
 //fine issue #13
-    
+//inizio issue #14
+private void azzeraCampionato() {
+    for (Partita p : stagione.calendario) {
+        p.giocata = false;
+        p.golCasa = 0;
+        p.golOspite = 0;
+    }
+    stagione.giornataAttuale = 1;
+    stagione.ultimaPartita = null;
+    calcolaClassifica(); // senza partite giocate azzera tutte le statistiche
+}
+
+private void resettaCampionato() {
+    if (stagione.classifica.isEmpty() || cmbSquadre.getSelectedItem() == null) {
+        mostraMessaggio("Carica prima Squadre e Calendario!");
+        return;
+    }
+
+    azzeraCampionato();
+
+    String scelta = cmbSquadre.getSelectedItem().toString();
+    impostaSquadraScelta(scelta);
+    mostraStemma(scelta, lblLogoSquadraScelta);
+
+    lblRisultatoCasa.setText("-");
+    lblRisultatoOspiti.setText("-");
+    lblLogoCasa.setIcon(null);
+    lblLogoCasa.setText("");
+    lblLogoOspiti.setIcon(null);
+    lblLogoOspiti.setText("");
+    aggiornaSchermo();
+}
+
+private void salvaFile() {
+    java.awt.FileDialog finestra = new java.awt.FileDialog(this, "salva il percorso", java.awt.FileDialog.SAVE);
+    finestra.setFile("Percorso.json");
+    finestra.setVisible(true);
+
+    if (finestra.getFile() == null) {
+        return; // annullato
+    }
+    String percorso = finestra.getDirectory() + finestra.getFile();
+
+    try (java.io.FileWriter scrittore = new java.io.FileWriter(percorso)) {
+        gson.toJson(stagione, scrittore);
+        mostraMessaggio("percorso salvato");
+    } catch (Exception e) {
+        mostraMessaggio("errore salvataggio: " + e.getMessage());
+    }
+}
+//fine issue #14    
     
     
     

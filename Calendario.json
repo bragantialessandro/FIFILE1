@@ -1,0 +1,2402 @@
+[
+  {
+    "giornata": 1,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 1,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 1,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 1,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 1,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 1,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 1,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 1,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 2,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 2,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 2,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 2,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 2,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 2,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 2,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 2,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 3,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 3,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 3,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 3,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 3,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 3,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 3,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 3,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 4,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 4,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 4,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 4,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 4,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 4,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 4,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 4,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 5,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 5,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 5,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 5,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 5,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 5,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 5,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 5,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 6,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 6,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 6,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 6,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 6,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 6,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 6,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 6,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 7,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 7,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 7,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 7,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 7,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 7,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 7,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 7,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 8,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 8,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 8,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 8,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 8,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 8,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 8,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 8,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 9,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 9,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 9,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 9,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 9,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 9,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 9,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 9,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 10,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 10,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 10,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 10,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 10,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 10,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 10,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 10,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 11,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 11,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 11,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 11,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 11,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 11,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 11,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 11,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 12,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 12,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 12,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 12,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 12,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 12,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 12,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 12,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 13,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 13,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 13,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 13,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 13,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 13,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 13,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 13,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 14,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 14,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 14,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 14,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 14,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 14,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 14,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 14,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 15,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 15,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 15,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 15,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 15,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 15,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 15,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 15,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 16,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 16,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 16,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 16,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 16,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 16,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 16,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 16,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 17,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 17,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 17,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 17,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 17,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 17,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 17,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 17,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 18,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 18,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 18,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 18,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 18,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 18,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 18,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 18,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 19,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 19,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 19,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 19,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 19,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 19,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 19,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 19,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 20,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 20,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 20,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 20,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 20,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 20,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 20,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 20,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 21,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 21,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 21,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 21,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 21,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 21,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 21,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 21,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 22,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 22,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 22,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 22,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 22,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 22,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 22,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 22,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 23,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 23,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 23,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 23,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 23,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 23,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 23,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 23,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 24,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 24,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 24,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 24,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 24,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 24,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 24,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 24,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 25,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 25,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 25,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 25,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 25,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 25,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 25,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 25,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 26,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 26,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 26,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 26,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 26,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 26,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 26,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 26,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 27,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 27,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 27,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 27,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 27,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 27,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 27,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 27,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 28,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 28,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 28,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 28,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 28,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 28,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 28,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 28,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 29,
+    "idCasa": "15",
+    "squadraCasa": "Ventinella",
+    "idOspite": "16",
+    "squadraOspite": "Virtus Sangiustino",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 29,
+    "idCasa": "14",
+    "squadraCasa": "Tuoro",
+    "idOspite": "1",
+    "squadraOspite": "Calzolaro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 29,
+    "idCasa": "13",
+    "squadraCasa": "Selci Nardi",
+    "idOspite": "2",
+    "squadraOspite": "Capocavallo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 29,
+    "idCasa": "12",
+    "squadraCasa": "Santa Sabina",
+    "idOspite": "3",
+    "squadraOspite": "Casa del Diavolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 29,
+    "idCasa": "11",
+    "squadraCasa": "Pontevalleceppi Ripa",
+    "idOspite": "4",
+    "squadraOspite": "Castel del Piano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 29,
+    "idCasa": "10",
+    "squadraCasa": "Nestor",
+    "idOspite": "5",
+    "squadraOspite": "Citta di Castello",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 29,
+    "idCasa": "9",
+    "squadraCasa": "Marra San Feliciano",
+    "idOspite": "6",
+    "squadraOspite": "Deruta San Nicolo",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 29,
+    "idCasa": "8",
+    "squadraCasa": "Mantignana Montemalbe",
+    "idOspite": "7",
+    "squadraOspite": "Lama",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 30,
+    "idCasa": "16",
+    "squadraCasa": "Virtus Sangiustino",
+    "idOspite": "8",
+    "squadraOspite": "Mantignana Montemalbe",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 30,
+    "idCasa": "7",
+    "squadraCasa": "Lama",
+    "idOspite": "9",
+    "squadraOspite": "Marra San Feliciano",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 30,
+    "idCasa": "6",
+    "squadraCasa": "Deruta San Nicolo",
+    "idOspite": "10",
+    "squadraOspite": "Nestor",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 30,
+    "idCasa": "5",
+    "squadraCasa": "Citta di Castello",
+    "idOspite": "11",
+    "squadraOspite": "Pontevalleceppi Ripa",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 30,
+    "idCasa": "4",
+    "squadraCasa": "Castel del Piano",
+    "idOspite": "12",
+    "squadraOspite": "Santa Sabina",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 30,
+    "idCasa": "3",
+    "squadraCasa": "Casa del Diavolo",
+    "idOspite": "13",
+    "squadraOspite": "Selci Nardi",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 30,
+    "idCasa": "2",
+    "squadraCasa": "Capocavallo",
+    "idOspite": "14",
+    "squadraOspite": "Tuoro",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  },
+  {
+    "giornata": 30,
+    "idCasa": "1",
+    "squadraCasa": "Calzolaro",
+    "idOspite": "15",
+    "squadraOspite": "Ventinella",
+    "golCasa": 0,
+    "golOspite": 0,
+    "giocata": false
+  }
+]

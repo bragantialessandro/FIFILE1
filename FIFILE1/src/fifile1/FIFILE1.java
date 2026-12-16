@@ -14,7 +14,8 @@ public class FIFILE1 {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+       FormCampionato f= new FormCampionato();
+       f.setVisible(true);
     }
     
 }

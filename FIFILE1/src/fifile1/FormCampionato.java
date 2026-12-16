@@ -27,53 +27,198 @@ public class FormCampionato extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         pnlTop = new javax.swing.JPanel();
+        cmbSquadre = new javax.swing.JComboBox<>();
+        btnInizia = new javax.swing.JButton();
+        btnProssimaPartita = new javax.swing.JButton();
+        btnCaricaFile = new javax.swing.JButton();
+        btnSalvaPercorso = new javax.swing.JButton();
+        lblLogoSquadraScelta = new javax.swing.JLabel();
         pnlClassifica = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblClassifica = new javax.swing.JTable();
         pnlUltimaPartita = new javax.swing.JPanel();
+        lblLogoCasa = new javax.swing.JLabel();
+        lblLogoOspiti = new javax.swing.JLabel();
+        lblRisultatoCasa = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        lblRisultatoOspiti = new javax.swing.JLabel();
+        lblNumeroGiornata = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        pnlTop.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "SQUADRE", null, null, new java.awt.Font("Segoe UI", 1, 12))); // NOI18N
+        pnlTop.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "SQUADRE", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12)));
         pnlTop.setPreferredSize(new java.awt.Dimension(1060, 130));
+
+        cmbSquadre.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbSquadre.setPreferredSize(new java.awt.Dimension(210, 35));
+
+        btnInizia.setText("inizia");
+        btnInizia.setPreferredSize(new java.awt.Dimension(135, 35));
+
+        btnProssimaPartita.setText("prossima partita");
+        btnProssimaPartita.setPreferredSize(new java.awt.Dimension(165, 35));
+
+        btnCaricaFile.setText("carica file");
+        btnCaricaFile.setPreferredSize(new java.awt.Dimension(135, 35));
+
+        btnSalvaPercorso.setText("salva percorso");
+        btnSalvaPercorso.setPreferredSize(new java.awt.Dimension(150, 35));
+
+        lblLogoSquadraScelta.setMinimumSize(new java.awt.Dimension(90, 90));
+        lblLogoSquadraScelta.setPreferredSize(new java.awt.Dimension(107, 107));
 
         javax.swing.GroupLayout pnlTopLayout = new javax.swing.GroupLayout(pnlTop);
         pnlTop.setLayout(pnlTopLayout);
         pnlTopLayout.setHorizontalGroup(
             pnlTopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1127, Short.MAX_VALUE)
+            .addGroup(pnlTopLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(cmbSquadre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnInizia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnProssimaPartita, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnCaricaFile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnSalvaPercorso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 151, Short.MAX_VALUE)
+                .addComponent(lblLogoSquadraScelta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         pnlTopLayout.setVerticalGroup(
             pnlTopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 92, Short.MAX_VALUE)
+            .addGroup(pnlTopLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlTopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cmbSquadre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnInizia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnProssimaPartita, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCaricaFile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSalvaPercorso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(74, Short.MAX_VALUE))
+            .addGroup(pnlTopLayout.createSequentialGroup()
+                .addComponent(lblLogoSquadraScelta, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        pnlClassifica.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "CLASSIFICA CAMPIONATO", null, null, new java.awt.Font("Segoe UI", 1, 12), null)); // NOI18N
+        pnlClassifica.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "CLASSIFICA CAMPIONATO", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12)));
         pnlClassifica.setPreferredSize(new java.awt.Dimension(620, 470));
+
+        tblClassifica.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "POS", "SQUADRA", "PT", "G", "V", "N", "P", "GF", "GS"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblClassifica.setRowHeight(25);
+        tblClassifica.getTableHeader().setReorderingAllowed(false);
+        jScrollPane1.setViewportView(tblClassifica);
 
         javax.swing.GroupLayout pnlClassificaLayout = new javax.swing.GroupLayout(pnlClassifica);
         pnlClassifica.setLayout(pnlClassificaLayout);
         pnlClassificaLayout.setHorizontalGroup(
             pnlClassificaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 610, Short.MAX_VALUE)
+            .addGroup(pnlClassificaLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 608, Short.MAX_VALUE)
+                .addContainerGap())
         );
         pnlClassificaLayout.setVerticalGroup(
             pnlClassificaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 447, Short.MAX_VALUE)
+            .addGroup(pnlClassificaLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 458, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
-        pnlUltimaPartita.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "ULTIMA PARTITA GIOCATA", null, null, new java.awt.Font("Segoe UI", 1, 12))); // NOI18N
+        pnlUltimaPartita.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "ULTIMA PARTITA GIOCATA", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12)));
+        pnlUltimaPartita.setMinimumSize(new java.awt.Dimension(420, 470));
         pnlUltimaPartita.setPreferredSize(new java.awt.Dimension(420, 470));
+
+        lblLogoCasa.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLogoCasa.setMaximumSize(new java.awt.Dimension(90, 90));
+        lblLogoCasa.setMinimumSize(new java.awt.Dimension(90, 90));
+        lblLogoCasa.setPreferredSize(new java.awt.Dimension(90, 90));
+
+        lblLogoOspiti.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLogoOspiti.setMaximumSize(new java.awt.Dimension(90, 90));
+        lblLogoOspiti.setMinimumSize(new java.awt.Dimension(90, 90));
+        lblLogoOspiti.setPreferredSize(new java.awt.Dimension(90, 90));
+
+        lblRisultatoCasa.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRisultatoCasa.setText("-");
+        lblRisultatoCasa.setMaximumSize(new java.awt.Dimension(140, 60));
+        lblRisultatoCasa.setMinimumSize(new java.awt.Dimension(140, 60));
+        lblRisultatoCasa.setPreferredSize(new java.awt.Dimension(140, 60));
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setText("-");
+        jLabel2.setMaximumSize(new java.awt.Dimension(25, 60));
+        jLabel2.setMinimumSize(new java.awt.Dimension(25, 60));
+        jLabel2.setPreferredSize(new java.awt.Dimension(25, 60));
+
+        lblRisultatoOspiti.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRisultatoOspiti.setText("-");
+        lblRisultatoOspiti.setMaximumSize(new java.awt.Dimension(140, 60));
+        lblRisultatoOspiti.setMinimumSize(new java.awt.Dimension(140, 60));
+        lblRisultatoOspiti.setPreferredSize(new java.awt.Dimension(140, 60));
+
+        lblNumeroGiornata.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNumeroGiornata.setText("Giornata N: 1");
+        lblNumeroGiornata.setMaximumSize(new java.awt.Dimension(250, 35));
+        lblNumeroGiornata.setMinimumSize(new java.awt.Dimension(250, 35));
+        lblNumeroGiornata.setPreferredSize(new java.awt.Dimension(250, 35));
 
         javax.swing.GroupLayout pnlUltimaPartitaLayout = new javax.swing.GroupLayout(pnlUltimaPartita);
         pnlUltimaPartita.setLayout(pnlUltimaPartitaLayout);
         pnlUltimaPartitaLayout.setHorizontalGroup(
             pnlUltimaPartitaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 410, Short.MAX_VALUE)
+            .addGroup(pnlUltimaPartitaLayout.createSequentialGroup()
+                .addGap(7, 7, 7)
+                .addGroup(pnlUltimaPartitaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblNumeroGiornata, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnlUltimaPartitaLayout.createSequentialGroup()
+                        .addGroup(pnlUltimaPartitaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblRisultatoCasa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblLogoCasa, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(99, 99, 99)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(88, 88, 88)
+                .addGroup(pnlUltimaPartitaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lblLogoOspiti, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblRisultatoOspiti, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         pnlUltimaPartitaLayout.setVerticalGroup(
             pnlUltimaPartitaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 447, Short.MAX_VALUE)
+            .addGroup(pnlUltimaPartitaLayout.createSequentialGroup()
+                .addGap(39, 39, 39)
+                .addGroup(pnlUltimaPartitaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblLogoCasa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblLogoOspiti, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(69, 69, 69)
+                .addGroup(pnlUltimaPartitaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblRisultatoCasa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnlUltimaPartitaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lblRisultatoOspiti, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(105, 105, 105)
+                .addComponent(lblNumeroGiornata, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -84,12 +229,12 @@ public class FormCampionato extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(pnlTop, javax.swing.GroupLayout.DEFAULT_SIZE, 1137, Short.MAX_VALUE)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addComponent(pnlTop, javax.swing.GroupLayout.PREFERRED_SIZE, 1137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 1, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(pnlClassifica, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 98, Short.MAX_VALUE)
-                        .addComponent(pnlUltimaPartita, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(pnlUltimaPartita, javax.swing.GroupLayout.DEFAULT_SIZE, 511, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -100,7 +245,7 @@ public class FormCampionato extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 83, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlClassifica, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(pnlUltimaPartita, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnlUltimaPartita, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -133,8 +278,22 @@ public class FormCampionato extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCaricaFile;
+    private javax.swing.JButton btnInizia;
+    private javax.swing.JButton btnProssimaPartita;
+    private javax.swing.JButton btnSalvaPercorso;
+    private javax.swing.JComboBox<String> cmbSquadre;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblLogoCasa;
+    private javax.swing.JLabel lblLogoOspiti;
+    private javax.swing.JLabel lblLogoSquadraScelta;
+    private javax.swing.JLabel lblNumeroGiornata;
+    private javax.swing.JLabel lblRisultatoCasa;
+    private javax.swing.JLabel lblRisultatoOspiti;
     private javax.swing.JPanel pnlClassifica;
     private javax.swing.JPanel pnlTop;
     private javax.swing.JPanel pnlUltimaPartita;
+    private javax.swing.JTable tblClassifica;
     // End of variables declaration//GEN-END:variables
 }

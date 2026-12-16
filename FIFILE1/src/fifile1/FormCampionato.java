@@ -371,6 +371,74 @@ private void mostraStemma(String nomeSquadra, javax.swing.JLabel etichetta) {
     }
 }
 //fine issue #10
+//inizio issue #11
+private void giocaProssima() {
+    if (stagione.calendario.isEmpty() || cmbSquadre.getSelectedItem() == null) {
+        mostraMessaggio("Carica prima Squadre e Calendario!");
+        return;
+    }
+
+    impostaSquadraScelta(cmbSquadre.getSelectedItem().toString());
+    simulaGiornata();
+    aggiornaSchermo();
+}
+
+private void simulaGiornata() {
+    boolean giornataGiocata = false;
+
+    for (Partita p : stagione.calendario) {
+        // Gioca solo le partite della giornata attuale non ancora giocate
+        if (!p.giocata && p.giornata.trim().equals(String.valueOf(stagione.giornataAttuale))) {
+            Squadra casa = cercaSquadra(p.idCasa, p.squadraCasa);
+            Squadra ospite = cercaSquadra(p.idOspite, p.squadraOspite);
+
+            // Se la forza manca (0) si usa 75
+            int forzaCasa = (casa != null && casa.forza > 0) ? casa.forza : 75;
+            int forzaOspite = (ospite != null && ospite.forza > 0) ? ospite.forza : 75;
+
+            p.golCasa = calcolaGol(forzaCasa, forzaOspite, true);
+            p.golOspite = calcolaGol(forzaOspite, forzaCasa, false);
+            p.giocata = true;
+            giornataGiocata = true;
+
+            // Memorizza la partita della squadra scelta
+            if (p.squadraCasa.equals(stagione.nomeSquadraScelta) || p.squadraOspite.equals(stagione.nomeSquadraScelta)) {
+                stagione.ultimaPartita = p;
+            }
+        }
+    }
+
+    if (giornataGiocata) {
+        stagione.giornataAttuale++;
+        calcolaClassifica();
+        if (stagione.giornataAttuale > 30) {
+            gestisciFineCampionato();
+        }
+    } else {
+        gestisciFineCampionato();
+    }
+}
+
+private int calcolaGol(int forzaMia, int forzaAvversario, boolean inCasa) {
+    // Gol attesi: base 1.3, più la differenza di forza, più il fattore campo
+    double mediaGol = 1.3 + (forzaMia - forzaAvversario) * 0.04;
+    if (inCasa) {
+        mediaGol += 0.25;
+    }
+    if (mediaGol < 0.3) {
+        mediaGol = 0.3;
+    }
+
+    // 5 occasioni: ognuna diventa gol con probabilità mediaGol / 5
+    int gol = 0;
+    for (int i = 0; i < 5; i++) {
+        if (Math.random() < mediaGol / 5) {
+            gol++;
+        }
+    }
+    return gol;
+}
+//fine issue #11
 
     
     

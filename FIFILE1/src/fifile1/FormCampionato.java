@@ -754,8 +754,28 @@ private void giocaProssimoSpareggio() {
 }
 
 private void concludiCampionato() {
+    String nome = stagione.nomeSquadraScelta;
+    int posizione = cercaPosizione(nome);
+
+    String avviso = "";
+    if (posizione == 1) {
+        avviso = "COMPLIMENTI! Hai vinto il campionato e sei promosso!";
+    } else if (vincitricePlayoff != null && vincitricePlayoff.nome.equals(nome)) {
+        avviso = "COMPLIMENTI! Hai vinto i playoff e sei promosso!";
+    } else if (posizione == 16) {
+        avviso = "Sei arrivato ultimo: retrocedi direttamente.";
+    } else if (retrocessaPlayout != null && retrocessaPlayout.nome.equals(nome)) {
+        avviso = "Hai perso i playout: retrocedi.";
+    } else if (posizione >= 2 && posizione <= 5) {
+        avviso = "Sei stato eliminato dai playoff: resti in categoria.";
+    } else if (posizione >= 13 && posizione <= 15) {
+        avviso = "Ti sei salvato ai playout!";
+    }
+
     spareggioManuale = "";
-    mostraMessaggio("Il campionato è finito!");
+    if (!avviso.equals("")) {
+        mostraMessaggio(avviso);
+    }
 }
 
 private void simulaPlayoff(StringBuilder cronaca) {

@@ -274,7 +274,9 @@ public class FormCampionato extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSalvaPercorsoActionPerformed
 //metodi privati
-    
+    private void mostraMessaggio(String testo) {
+    javax.swing.JOptionPane.showMessageDialog(this, testo);
+}
   //issue #9
   private void caricaCalendarioAutomatico() {
     // Prova nella cartella del progetto, poi in quella sopra
@@ -288,7 +290,7 @@ private void caricaFileJson() {
     finestra.setVisible(true);
 
     if (finestra.getFile() == null) {
-        return; // annullato
+        return; 
     }
     deserializzaSquadre(finestra.getDirectory() + finestra.getFile());
 
@@ -316,7 +318,6 @@ private void deserializzaSquadre(String percorso) {
     }
 }
 
-// Restituisce true se il calendario è stato letto, false se il file non c'è o non è valido
 private boolean deserializzaCalendario(String percorso) {
     try (java.io.FileReader lettore = new java.io.FileReader(percorso)) {
         Partita[] partite = gson.fromJson(lettore, Partita[].class);

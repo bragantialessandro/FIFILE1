@@ -516,7 +516,90 @@ private int cercaPosizione(String nomeSquadra) {
     return -1;
 }
 //fine issue #12
+//inizio issue #13
+private void aggiornaSchermo() {
+    // 1. Riempie la tabella della classifica
+    javax.swing.table.DefaultTableModel modello = (javax.swing.table.DefaultTableModel) tblClassifica.getModel();
+    modello.setRowCount(0);
 
+    int posizione = 1;
+    for (Squadra s : stagione.classifica) {
+        String nome = s.nome;
+        if (s.nome.equals(stagione.nomeSquadraScelta)) {
+            nome = "➤ " + s.nome; // freccia sulla squadra scelta
+        }
+        modello.addRow(new Object[]{posizione, nome, s.punti, s.giocate, s.vinte,
+            s.pareggiate, s.perse, s.golFatti, s.golSubiti});
+        posizione++;
+    }
+    adattaLarghezzaColonne();
+    coloraRigheClassifica();
+
+    // 2. Numero della giornata
+    lblNumeroGiornata.setText("Giornata N: " + stagione.giornataAttuale);
+
+    // 3. Ultima partita della squadra scelta
+    Partita p = stagione.ultimaPartita;
+    if (p != null) {
+        mostraStemma(p.squadraCasa, lblLogoCasa);
+        mostraStemma(p.squadraOspite, lblLogoOspiti);
+        lblRisultatoCasa.setText(String.valueOf(p.golCasa));
+        lblRisultatoOspiti.setText(String.valueOf(p.golOspite));
+    }
+}
+
+private void adattaLarghezzaColonne() {
+    // POS, SQUADRA, PT, G, V, N, P, GF, GS
+    int[] larghezze = {50, 220, 50, 50, 50, 50, 50, 50, 50};
+    for (int i = 0; i < larghezze.length; i++) {
+        tblClassifica.getColumnModel().getColumn(i).setPreferredWidth(larghezze[i]);
+    }
+}
+
+private void coloraRigheClassifica() {
+    tblClassifica.setDefaultRenderer(Object.class, new javax.swing.table.DefaultTableCellRenderer() {
+        @Override
+        public java.awt.Component getTableCellRendererComponent(javax.swing.JTable tabella, Object valore,
+                boolean selezionata, boolean focus, int riga, int colonna) {
+            super.getTableCellRendererComponent(tabella, valore, selezionata, focus, riga, colonna);
+
+            int posizione = riga + 1;
+            java.awt.Color sfondo = java.awt.Color.WHITE;
+            java.awt.Color testo = java.awt.Color.BLACK;
+
+            if (posizione == 1) {
+                sfondo = new java.awt.Color(30, 100, 220);   // blu
+                testo = java.awt.Color.WHITE;
+            } else if (posizione >= 2 && posizione <= 5) {
+                sfondo = new java.awt.Color(120, 210, 120);  // verde
+            } else if (posizione >= 13 && posizione <= 15) {
+                sfondo = new java.awt.Color(255, 190, 90);   // arancione
+            } else if (posizione == 16) {
+                sfondo = new java.awt.Color(220, 50, 50);    // rosso
+                testo = java.awt.Color.WHITE;
+            }
+
+            setOpaque(true);
+            setBackground(sfondo);
+            setForeground(testo);
+
+            // Il nome è a sinistra, i numeri al centro
+            if (colonna == 1) {
+                setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+            } else {
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }
+
+            // Grassetto sulla riga della squadra scelta (quella con ➤)
+            Object nome = tabella.getValueAt(riga, 1);
+            if (nome != null && nome.toString().startsWith("➤")) {
+                setFont(tabella.getFont().deriveFont(java.awt.Font.BOLD));
+            }
+            return this;
+        }
+    });
+}
+//fine issue #13
     
     
     

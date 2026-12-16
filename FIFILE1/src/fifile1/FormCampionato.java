@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package fifile1;
+
 import com.google.gson.Gson;
 
 /**
@@ -10,10 +11,11 @@ import com.google.gson.Gson;
  * @author BRAGANTI.ALESSANDRO
  */
 public class FormCampionato extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormCampionato.class.getName());
     private Gson gson = new com.google.gson.Gson();
     private StatoStagione stagione = new StatoStagione();
+
     /**
      * Creates new form FormCampionato
      */
@@ -269,7 +271,7 @@ public class FormCampionato extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnIniziaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniziaActionPerformed
-resettaCampionato();
+        resettaCampionato();
     }//GEN-LAST:event_btnIniziaActionPerformed
 
     private void btnProssimaPartitaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProssimaPartitaActionPerformed
@@ -284,609 +286,616 @@ resettaCampionato();
         salvaFile();
     }//GEN-LAST:event_btnSalvaPercorsoActionPerformed
 //metodi privati
+
     private void mostraMessaggio(String testo) {
-    javax.swing.JOptionPane.showMessageDialog(this, testo);
-}
-  //issue #9
-  private void caricaCalendarioAutomatico() {
-    // Prova nella cartella del progetto, poi in quella sopra
-    if (!deserializzaCalendario("Calendario.json") && !deserializzaCalendario("../Calendario.json")) {
-        mostraMessaggio("calendario non trovato");
+        javax.swing.JOptionPane.showMessageDialog(this, testo);
     }
-}
+    //issue #9
 
-private void caricaFileJson() {
-    java.awt.FileDialog finestra = new java.awt.FileDialog(this, "scegli il file delle SQUADRE", java.awt.FileDialog.LOAD);
-    finestra.setVisible(true);
-
-    if (finestra.getFile() == null) {
-        return; 
-    }
-    deserializzaSquadre(finestra.getDirectory() + finestra.getFile());
-
-    if (stagione.calendario.isEmpty()) {
-        caricaCalendarioAutomatico();
-    }
-
-    azzeraCampionato();
-    popolaTendinaSquadre();
-    lblRisultatoCasa.setText("-");
-    lblRisultatoOspiti.setText("-");
-    aggiornaSchermo();
-}
-
-private void deserializzaSquadre(String percorso) {
-    try (java.io.FileReader lettore = new java.io.FileReader(percorso)) {
-        Squadra[] squadre = gson.fromJson(lettore, Squadra[].class);
-
-        stagione.classifica.clear();
-        for (Squadra s : squadre) {
-            stagione.classifica.add(s);
+    private void caricaCalendarioAutomatico() {
+        // Prova nella cartella del progetto, poi in quella sopra
+        if (!deserializzaCalendario("Calendario.json") && !deserializzaCalendario("../Calendario.json")) {
+            mostraMessaggio("calendario non trovato");
         }
-    } catch (Exception e) {
-        mostraMessaggio("errore lettura Squadre: " + e.getMessage());
     }
-}
 
-private boolean deserializzaCalendario(String percorso) {
-    try (java.io.FileReader lettore = new java.io.FileReader(percorso)) {
-        Partita[] partite = gson.fromJson(lettore, Partita[].class);
+    private void caricaFileJson() {
+        java.awt.FileDialog finestra = new java.awt.FileDialog(this, "scegli il file delle SQUADRE", java.awt.FileDialog.LOAD);
+        finestra.setVisible(true);
 
-        stagione.calendario.clear();
-        for (Partita p : partite) {
-            stagione.calendario.add(p);
+        if (finestra.getFile() == null) {
+            return;
         }
-        return true;
-    } catch (Exception e) {
-        return false;
+        deserializzaSquadre(finestra.getDirectory() + finestra.getFile());
+
+        if (stagione.calendario.isEmpty()) {
+            caricaCalendarioAutomatico();
+        }
+
+        azzeraCampionato();
+        popolaTendinaSquadre();
+        lblRisultatoCasa.setText("-");
+        lblRisultatoOspiti.setText("-");
+        aggiornaSchermo();
     }
-}
+
+    private void deserializzaSquadre(String percorso) {
+        try (java.io.FileReader lettore = new java.io.FileReader(percorso)) {
+            Squadra[] squadre = gson.fromJson(lettore, Squadra[].class);
+
+            stagione.classifica.clear();
+            for (Squadra s : squadre) {
+                stagione.classifica.add(s);
+            }
+        } catch (Exception e) {
+            mostraMessaggio("errore lettura Squadre: " + e.getMessage());
+        }
+    }
+
+    private boolean deserializzaCalendario(String percorso) {
+        try (java.io.FileReader lettore = new java.io.FileReader(percorso)) {
+            Partita[] partite = gson.fromJson(lettore, Partita[].class);
+
+            stagione.calendario.clear();
+            for (Partita p : partite) {
+                stagione.calendario.add(p);
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 //fine issue #9
 //inizio issue #10
-private void popolaTendinaSquadre() {
-    cmbSquadre.removeAllItems();
-    for (Squadra s : stagione.classifica) {
-        cmbSquadre.addItem(s.nome);
-    }
-    if (cmbSquadre.getSelectedItem() != null) {
-        String prima = cmbSquadre.getSelectedItem().toString();
-        impostaSquadraScelta(prima);
-        mostraStemma(prima, lblLogoSquadraScelta);
-    }
-}
 
-private void impostaSquadraScelta(String nomeScelto) {
-    stagione.nomeSquadraScelta = nomeScelto;
-    for (Squadra s : stagione.classifica) {
-        if (s.nome.equals(nomeScelto)) {
-            stagione.idSquadraScelta = s.id;
-            break;
+    private void popolaTendinaSquadre() {
+        cmbSquadre.removeAllItems();
+        for (Squadra s : stagione.classifica) {
+            cmbSquadre.addItem(s.nome);
+        }
+        if (cmbSquadre.getSelectedItem() != null) {
+            String prima = cmbSquadre.getSelectedItem().toString();
+            impostaSquadraScelta(prima);
+            mostraStemma(prima, lblLogoSquadraScelta);
         }
     }
-}
 
-private void mostraStemma(String nomeSquadra, javax.swing.JLabel etichetta) {
-    // Prova nella cartella del progetto, poi in quella sopra
-    String percorso = stagione.cartellaLoghi + "/" + nomeSquadra + ".png";
-    javax.swing.ImageIcon icona = new javax.swing.ImageIcon(percorso);
-    if (icona.getIconWidth() <= 0) {
-        icona = new javax.swing.ImageIcon("../" + percorso);
+    private void impostaSquadraScelta(String nomeScelto) {
+        stagione.nomeSquadraScelta = nomeScelto;
+        for (Squadra s : stagione.classifica) {
+            if (s.nome.equals(nomeScelto)) {
+                stagione.idSquadraScelta = s.id;
+                break;
+            }
+        }
     }
 
-    if (icona.getIconWidth() > 0) {
-        java.awt.Image img = icona.getImage().getScaledInstance(90, 90, java.awt.Image.SCALE_SMOOTH);
-        etichetta.setIcon(new javax.swing.ImageIcon(img));
-    } else {
-        etichetta.setIcon(null);
-        etichetta.setText(nomeSquadra); // immagine non trovata: mostra il nome
+    private void mostraStemma(String nomeSquadra, javax.swing.JLabel etichetta) {
+        // Prova nella cartella del progetto, poi in quella sopra
+        String percorso = stagione.cartellaLoghi + "/" + nomeSquadra + ".png";
+        javax.swing.ImageIcon icona = new javax.swing.ImageIcon(percorso);
+        if (icona.getIconWidth() <= 0) {
+            icona = new javax.swing.ImageIcon("../" + percorso);
+        }
+
+        if (icona.getIconWidth() > 0) {
+            java.awt.Image img = icona.getImage().getScaledInstance(90, 90, java.awt.Image.SCALE_SMOOTH);
+            etichetta.setIcon(new javax.swing.ImageIcon(img));
+        } else {
+            etichetta.setIcon(null);
+            etichetta.setText(nomeSquadra); // immagine non trovata: mostra il nome
+        }
     }
-}
 //fine issue #10
 //inizio issue #11
-private void giocaProssima() {
-    if (stagione.calendario.isEmpty() || cmbSquadre.getSelectedItem() == null) {
-        mostraMessaggio("Carica prima Squadre e Calendario!");
-        return;
+
+    private void giocaProssima() {
+        if (stagione.calendario.isEmpty() || cmbSquadre.getSelectedItem() == null) {
+            mostraMessaggio("Carica prima Squadre e Calendario!");
+            return;
+        }
+
+        impostaSquadraScelta(cmbSquadre.getSelectedItem().toString());
+        simulaGiornata();
+        aggiornaSchermo();
     }
 
-    impostaSquadraScelta(cmbSquadre.getSelectedItem().toString());
-    simulaGiornata();
-    aggiornaSchermo();
-}
+    private void simulaGiornata() {
+        boolean giornataGiocata = false;
 
-private void simulaGiornata() {
-    boolean giornataGiocata = false;
+        for (Partita p : stagione.calendario) {
+            // Gioca solo le partite della giornata attuale non ancora giocate
+            if (!p.giocata && p.giornata.trim().equals(String.valueOf(stagione.giornataAttuale))) {
+                Squadra casa = cercaSquadra(p.idCasa, p.squadraCasa);
+                Squadra ospite = cercaSquadra(p.idOspite, p.squadraOspite);
 
-    for (Partita p : stagione.calendario) {
-        // Gioca solo le partite della giornata attuale non ancora giocate
-        if (!p.giocata && p.giornata.trim().equals(String.valueOf(stagione.giornataAttuale))) {
-            Squadra casa = cercaSquadra(p.idCasa, p.squadraCasa);
-            Squadra ospite = cercaSquadra(p.idOspite, p.squadraOspite);
+                // Se la forza manca (0) si usa 75
+                int forzaCasa = (casa != null && casa.forza > 0) ? casa.forza : 75;
+                int forzaOspite = (ospite != null && ospite.forza > 0) ? ospite.forza : 75;
 
-            // Se la forza manca (0) si usa 75
-            int forzaCasa = (casa != null && casa.forza > 0) ? casa.forza : 75;
-            int forzaOspite = (ospite != null && ospite.forza > 0) ? ospite.forza : 75;
+                p.golCasa = calcolaGol(forzaCasa, forzaOspite, true);
+                p.golOspite = calcolaGol(forzaOspite, forzaCasa, false);
+                p.giocata = true;
+                giornataGiocata = true;
 
-            p.golCasa = calcolaGol(forzaCasa, forzaOspite, true);
-            p.golOspite = calcolaGol(forzaOspite, forzaCasa, false);
-            p.giocata = true;
-            giornataGiocata = true;
-
-            // Memorizza la partita della squadra scelta
-            if (p.squadraCasa.equals(stagione.nomeSquadraScelta) || p.squadraOspite.equals(stagione.nomeSquadraScelta)) {
-                stagione.ultimaPartita = p;
+                // Memorizza la partita della squadra scelta
+                if (p.squadraCasa.equals(stagione.nomeSquadraScelta) || p.squadraOspite.equals(stagione.nomeSquadraScelta)) {
+                    stagione.ultimaPartita = p;
+                }
             }
         }
-    }
 
-    if (giornataGiocata) {
-        stagione.giornataAttuale++;
-        calcolaClassifica();
-        if (stagione.giornataAttuale > 30) {
+        if (giornataGiocata) {
+            stagione.giornataAttuale++;
+            calcolaClassifica();
+            if (stagione.giornataAttuale > 30) {
+                gestisciFineCampionato();
+            }
+        } else {
             gestisciFineCampionato();
         }
-    } else {
-        gestisciFineCampionato();
-    }
-}
-
-private int calcolaGol(int forzaMia, int forzaAvversario, boolean inCasa) {
-    // Gol attesi: base 1.3, più la differenza di forza, più il fattore campo
-    double mediaGol = 1.3 + (forzaMia - forzaAvversario) * 0.04;
-    if (inCasa) {
-        mediaGol += 0.25;
-    }
-    if (mediaGol < 0.3) {
-        mediaGol = 0.3;
     }
 
-    // 5 occasioni: ognuna diventa gol con probabilità mediaGol / 5
-    int gol = 0;
-    for (int i = 0; i < 5; i++) {
-        if (Math.random() < mediaGol / 5) {
-            gol++;
+    private int calcolaGol(int forzaMia, int forzaAvversario, boolean inCasa) {
+        // Gol attesi: base 1.3, più la differenza di forza, più il fattore campo
+        double mediaGol = 1.3 + (forzaMia - forzaAvversario) * 0.04;
+        if (inCasa) {
+            mediaGol += 0.25;
         }
+        if (mediaGol < 0.3) {
+            mediaGol = 0.3;
+        }
+
+        // 5 occasioni: ognuna diventa gol con probabilità mediaGol / 5
+        int gol = 0;
+        for (int i = 0; i < 5; i++) {
+            if (Math.random() < mediaGol / 5) {
+                gol++;
+            }
+        }
+        return gol;
     }
-    return gol;
-}
 //fine issue #11
 //inizio issue #12
-private void calcolaClassifica() {
-    // 1. Azzera le statistiche di tutte le squadre
-    for (Squadra s : stagione.classifica) {
-        s.punti = 0;
-        s.giocate = 0;
-        s.vinte = 0;
-        s.pareggiate = 0;
-        s.perse = 0;
-        s.golFatti = 0;
-        s.golSubiti = 0;
+
+    private void calcolaClassifica() {
+        // 1. Azzera le statistiche di tutte le squadre
+        for (Squadra s : stagione.classifica) {
+            s.punti = 0;
+            s.giocate = 0;
+            s.vinte = 0;
+            s.pareggiate = 0;
+            s.perse = 0;
+            s.golFatti = 0;
+            s.golSubiti = 0;
+        }
+
+        // 2. Ricalcola tutto dalle partite giocate
+        for (Partita p : stagione.calendario) {
+            if (!p.giocata) {
+                continue;
+            }
+            Squadra casa = cercaSquadra(p.idCasa, p.squadraCasa);
+            Squadra ospite = cercaSquadra(p.idOspite, p.squadraOspite);
+            if (casa == null || ospite == null) {
+                continue;
+            }
+
+            casa.giocate++;
+            ospite.giocate++;
+            casa.golFatti += p.golCasa;
+            casa.golSubiti += p.golOspite;
+            ospite.golFatti += p.golOspite;
+            ospite.golSubiti += p.golCasa;
+
+            if (p.golCasa > p.golOspite) {
+                casa.vinte++;
+                casa.punti += 3;
+                ospite.perse++;
+            } else if (p.golCasa < p.golOspite) {
+                ospite.vinte++;
+                ospite.punti += 3;
+                casa.perse++;
+            } else {
+                casa.pareggiate++;
+                ospite.pareggiate++;
+                casa.punti++;
+                ospite.punti++;
+            }
+        }
+
+        // 3. Ordina: punti decrescenti, a pari punti differenza reti decrescente
+        stagione.classifica.sort((a, b) -> {
+            if (a.punti != b.punti) {
+                return b.punti - a.punti;
+            }
+            return (b.golFatti - b.golSubiti) - (a.golFatti - a.golSubiti);
+        });
     }
 
-    // 2. Ricalcola tutto dalle partite giocate
-    for (Partita p : stagione.calendario) {
-        if (!p.giocata) {
-            continue;
+    private Squadra cercaSquadra(String id, String nome) {
+        for (Squadra s : stagione.classifica) {
+            if (id != null && id.equals(s.id)) {
+                return s;
+            }
+            if (nome != null && nome.equalsIgnoreCase(s.nome)) {
+                return s;
+            }
         }
-        Squadra casa = cercaSquadra(p.idCasa, p.squadraCasa);
-        Squadra ospite = cercaSquadra(p.idOspite, p.squadraOspite);
-        if (casa == null || ospite == null) {
-            continue;
-        }
-
-        casa.giocate++;
-        ospite.giocate++;
-        casa.golFatti += p.golCasa;
-        casa.golSubiti += p.golOspite;
-        ospite.golFatti += p.golOspite;
-        ospite.golSubiti += p.golCasa;
-
-        if (p.golCasa > p.golOspite) {
-            casa.vinte++;
-            casa.punti += 3;
-            ospite.perse++;
-        } else if (p.golCasa < p.golOspite) {
-            ospite.vinte++;
-            ospite.punti += 3;
-            casa.perse++;
-        } else {
-            casa.pareggiate++;
-            ospite.pareggiate++;
-            casa.punti++;
-            ospite.punti++;
-        }
+        return null;
     }
 
-    // 3. Ordina: punti decrescenti, a pari punti differenza reti decrescente
-    stagione.classifica.sort((a, b) -> {
-        if (a.punti != b.punti) {
-            return b.punti - a.punti;
+    private int cercaPosizione(String nomeSquadra) {
+        for (int i = 0; i < stagione.classifica.size(); i++) {
+            if (stagione.classifica.get(i).nome.equals(nomeSquadra)) {
+                return i + 1; // posizione in classifica: 1 = prima
+            }
         }
-        return (b.golFatti - b.golSubiti) - (a.golFatti - a.golSubiti);
-    });
-}
-
-private Squadra cercaSquadra(String id, String nome) {
-    for (Squadra s : stagione.classifica) {
-        if (id != null && id.equals(s.id)) {
-            return s;
-        }
-        if (nome != null && nome.equalsIgnoreCase(s.nome)) {
-            return s;
-        }
+        return -1;
     }
-    return null;
-}
-
-private int cercaPosizione(String nomeSquadra) {
-    for (int i = 0; i < stagione.classifica.size(); i++) {
-        if (stagione.classifica.get(i).nome.equals(nomeSquadra)) {
-            return i + 1; // posizione in classifica: 1 = prima
-        }
-    }
-    return -1;
-}
 //fine issue #12
 //inizio issue #13
-private void aggiornaSchermo() {
-    javax.swing.table.DefaultTableModel modello = (javax.swing.table.DefaultTableModel) tblClassifica.getModel();
-    modello.setRowCount(0);
 
-    int posizione = 1;
-    for (Squadra s : stagione.classifica) {
-        String nome = s.nome;
-        if (s.nome.equals(stagione.nomeSquadraScelta)) {
-            nome = "➤ " + s.nome; // freccia sulla squadra scelta
+    private void aggiornaSchermo() {
+        javax.swing.table.DefaultTableModel modello = (javax.swing.table.DefaultTableModel) tblClassifica.getModel();
+        modello.setRowCount(0);
+
+        int posizione = 1;
+        for (Squadra s : stagione.classifica) {
+            String nome = s.nome;
+            if (s.nome.equals(stagione.nomeSquadraScelta)) {
+                nome = "➤ " + s.nome; // freccia sulla squadra scelta
+            }
+            modello.addRow(new Object[]{posizione, nome, s.punti, s.giocate, s.vinte,
+                s.pareggiate, s.perse, s.golFatti, s.golSubiti});
+            posizione++;
         }
-        modello.addRow(new Object[]{posizione, nome, s.punti, s.giocate, s.vinte,
-            s.pareggiate, s.perse, s.golFatti, s.golSubiti});
-        posizione++;
-    }
-    adattaLarghezzaColonne();
-    coloraRigheClassifica();
+        adattaLarghezzaColonne();
+        coloraRigheClassifica();
 
-    lblNumeroGiornata.setText("Giornata N: " + stagione.giornataAttuale);
+        lblNumeroGiornata.setText("Giornata N: " + stagione.giornataAttuale);
 
-    Partita p = stagione.ultimaPartita;
-    if (p != null) {
-        mostraStemma(p.squadraCasa, lblLogoCasa);
-        mostraStemma(p.squadraOspite, lblLogoOspiti);
-        lblRisultatoCasa.setText(String.valueOf(p.golCasa));
-        lblRisultatoOspiti.setText(String.valueOf(p.golOspite));
-    }
-}
-
-private void adattaLarghezzaColonne() {
-    int[] larghezze = {50, 220, 50, 50, 50, 50, 50, 50, 50};
-    for (int i = 0; i < larghezze.length; i++) {
-        tblClassifica.getColumnModel().getColumn(i).setPreferredWidth(larghezze[i]);
-    }
-}
-
-private void coloraRigheClassifica() {
-    tblClassifica.setDefaultRenderer(Object.class, new javax.swing.table.DefaultTableCellRenderer() {
-        @Override
-        public java.awt.Component getTableCellRendererComponent(javax.swing.JTable tabella, Object valore,
-                boolean selezionata, boolean focus, int riga, int colonna) {
-            super.getTableCellRendererComponent(tabella, valore, selezionata, focus, riga, colonna);
-
-            int posizione = riga + 1;
-            java.awt.Color sfondo = java.awt.Color.WHITE;
-            java.awt.Color testo = java.awt.Color.BLACK;
-
-            if (posizione == 1) {
-                sfondo = new java.awt.Color(30, 100, 220);   // blu
-                testo = java.awt.Color.WHITE;
-            } else if (posizione >= 2 && posizione <= 5) {
-                sfondo = new java.awt.Color(120, 210, 120);  // verde
-            } else if (posizione >= 13 && posizione <= 15) {
-                sfondo = new java.awt.Color(255, 190, 90);   // arancione
-            } else if (posizione == 16) {
-                sfondo = new java.awt.Color(220, 50, 50);    // rosso
-                testo = java.awt.Color.WHITE;
-            }
-
-            setOpaque(true);
-            setBackground(sfondo);
-            setForeground(testo);
-
-            if (colonna == 1) {
-                setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-            } else {
-                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-            }
-
-            Object nome = tabella.getValueAt(riga, 1);
-            if (nome != null && nome.toString().startsWith("➤")) {
-                setFont(tabella.getFont().deriveFont(java.awt.Font.BOLD));
-            }
-            return this;
+        Partita p = stagione.ultimaPartita;
+        if (p != null) {
+            mostraStemma(p.squadraCasa, lblLogoCasa);
+            mostraStemma(p.squadraOspite, lblLogoOspiti);
+            lblRisultatoCasa.setText(String.valueOf(p.golCasa));
+            lblRisultatoOspiti.setText(String.valueOf(p.golOspite));
         }
-    });
-}
+    }
+
+    private void adattaLarghezzaColonne() {
+        int[] larghezze = {50, 220, 50, 50, 50, 50, 50, 50, 50};
+        for (int i = 0; i < larghezze.length; i++) {
+            tblClassifica.getColumnModel().getColumn(i).setPreferredWidth(larghezze[i]);
+        }
+    }
+
+    private void coloraRigheClassifica() {
+        tblClassifica.setDefaultRenderer(Object.class, new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable tabella, Object valore,
+                    boolean selezionata, boolean focus, int riga, int colonna) {
+                super.getTableCellRendererComponent(tabella, valore, selezionata, focus, riga, colonna);
+
+                int posizione = riga + 1;
+                java.awt.Color sfondo = java.awt.Color.WHITE;
+                java.awt.Color testo = java.awt.Color.BLACK;
+
+                if (posizione == 1) {
+                    sfondo = new java.awt.Color(30, 100, 220);   // blu
+                    testo = java.awt.Color.WHITE;
+                } else if (posizione >= 2 && posizione <= 5) {
+                    sfondo = new java.awt.Color(120, 210, 120);  // verde
+                } else if (posizione >= 13 && posizione <= 15) {
+                    sfondo = new java.awt.Color(255, 190, 90);   // arancione
+                } else if (posizione == 16) {
+                    sfondo = new java.awt.Color(220, 50, 50);    // rosso
+                    testo = java.awt.Color.WHITE;
+                }
+
+                setOpaque(true);
+                setBackground(sfondo);
+                setForeground(testo);
+
+                if (colonna == 1) {
+                    setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+                } else {
+                    setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+                }
+
+                Object nome = tabella.getValueAt(riga, 1);
+                if (nome != null && nome.toString().startsWith("➤")) {
+                    setFont(tabella.getFont().deriveFont(java.awt.Font.BOLD));
+                }
+                return this;
+            }
+        });
+    }
 //fine issue #13
 //inizio issue #14
-private void azzeraCampionato() {
-    for (Partita p : stagione.calendario) {
-        p.giocata = false;
-        p.golCasa = 0;
-        p.golOspite = 0;
-    }
-    stagione.giornataAttuale = 1;
-    stagione.ultimaPartita = null;
-    calcolaClassifica(); // senza partite giocate azzera tutte le statistiche
-}
 
-private void resettaCampionato() {
-    if (stagione.classifica.isEmpty() || cmbSquadre.getSelectedItem() == null) {
-        mostraMessaggio("Carica prima Squadre e Calendario!");
-        return;
+    private void azzeraCampionato() {
+        for (Partita p : stagione.calendario) {
+            p.giocata = false;
+            p.golCasa = 0;
+            p.golOspite = 0;
+        }
+        stagione.giornataAttuale = 1;
+        stagione.ultimaPartita = null;
+        calcolaClassifica(); // senza partite giocate azzera tutte le statistiche
     }
 
-    azzeraCampionato();
+    private void resettaCampionato() {
+        if (stagione.classifica.isEmpty() || cmbSquadre.getSelectedItem() == null) {
+            mostraMessaggio("Carica prima Squadre e Calendario!");
+            return;
+        }
 
-    String scelta = cmbSquadre.getSelectedItem().toString();
-    impostaSquadraScelta(scelta);
-    mostraStemma(scelta, lblLogoSquadraScelta);
+        azzeraCampionato();
 
-    lblRisultatoCasa.setText("-");
-    lblRisultatoOspiti.setText("-");
-    lblLogoCasa.setIcon(null);
-    lblLogoCasa.setText("");
-    lblLogoOspiti.setIcon(null);
-    lblLogoOspiti.setText("");
-    aggiornaSchermo();
-}
+        String scelta = cmbSquadre.getSelectedItem().toString();
+        impostaSquadraScelta(scelta);
+        mostraStemma(scelta, lblLogoSquadraScelta);
 
-private void salvaFile() {
-    java.awt.FileDialog finestra = new java.awt.FileDialog(this, "salva il percorso", java.awt.FileDialog.SAVE);
-    finestra.setFile("Percorso.json");
-    finestra.setVisible(true);
-
-    if (finestra.getFile() == null) {
-        return; // annullato
+        lblRisultatoCasa.setText("-");
+        lblRisultatoOspiti.setText("-");
+        lblLogoCasa.setIcon(null);
+        lblLogoCasa.setText("");
+        lblLogoOspiti.setIcon(null);
+        lblLogoOspiti.setText("");
+        aggiornaSchermo();
     }
-    String percorso = finestra.getDirectory() + finestra.getFile();
 
-    try (java.io.FileWriter scrittore = new java.io.FileWriter(percorso)) {
-        gson.toJson(stagione, scrittore);
-        mostraMessaggio("percorso salvato");
-    } catch (Exception e) {
-        mostraMessaggio("errore salvataggio: " + e.getMessage());
+    private void salvaFile() {
+        java.awt.FileDialog finestra = new java.awt.FileDialog(this, "salva il percorso", java.awt.FileDialog.SAVE);
+        finestra.setFile("Percorso.json");
+        finestra.setVisible(true);
+
+        if (finestra.getFile() == null) {
+            return; // annullato
+        }
+        String percorso = finestra.getDirectory() + finestra.getFile();
+
+        try (java.io.FileWriter scrittore = new java.io.FileWriter(percorso)) {
+            gson.toJson(stagione, scrittore);
+            mostraMessaggio("percorso salvato");
+        } catch (Exception e) {
+            mostraMessaggio("errore salvataggio: " + e.getMessage());
+        }
     }
-}
 //fine issue #14    
 //inizio issue #15 (correzione #21)
-private boolean campionatoFinito = false;
-private String spareggioManuale = ""; // "", "PLAYOFF" o "PLAYOUT": quello che gioco io a mano
-private StringBuilder cronacaFine = new StringBuilder();
+    private boolean campionatoFinito = false;
+    private String spareggioManuale = ""; // "", "PLAYOFF" o "PLAYOUT": quello che gioco io a mano
+    private StringBuilder cronacaFine = new StringBuilder();
+    private String riepilogoFine = "";
 
-private int turnoPlayoff = 0; // 0 non iniziato, 1 semifinali, 2 finale, 3 finito
-private Squadra finalista1;
-private Squadra finalista2;
-private Squadra vincitricePlayoff;
+    private int turnoPlayoff = 0; // 0 non iniziato, 1 semifinali, 2 finale, 3 finito
+    private Squadra finalista1;
+    private Squadra finalista2;
+    private Squadra vincitricePlayoff;
 
-private int turnoPlayout = 0; // 0 non iniziato, 1 14ª-15ª, 2 spareggio con la 13ª, 3 finito
-private Squadra sfidantePlayout;
-private Squadra retrocessaPlayout;
+    private int turnoPlayout = 0; // 0 non iniziato, 1 14ª-15ª, 2 spareggio con la 13ª, 3 finito
+    private Squadra sfidantePlayout;
+    private Squadra retrocessaPlayout;
 
-private void gestisciFineCampionato() {
-    if (campionatoFinito) {
-        giocaProssimoSpareggio();
-        return;
-    }
-    campionatoFinito = true;
-    aggiornaSchermo(); 
-    cronacaFine = new StringBuilder();
-    cronacaFine.append("CAMPIONATO FINITO\n");
-    cronacaFine.append("Promossa direttamente: ").append(stagione.classifica.get(0).nome).append("\n\n");
+    private void gestisciFineCampionato() {
+        if (campionatoFinito) {
+            giocaProssimoSpareggio();
+            return;
+        }
+        campionatoFinito = true;
+        aggiornaSchermo();
+        cronacaFine = new StringBuilder();
+        cronacaFine.append("CAMPIONATO FINITO\n");
+        cronacaFine.append("Promossa direttamente: ").append(stagione.classifica.get(0).nome).append("\n\n");
 
-    if (stagione.classifica.size() < 16) {
-        mostraMessaggio("Il campionato è finito!");
-        return;
-    }
+        if (stagione.classifica.size() < 16) {
+            riepilogoFine = cronacaFine.toString();
+            mostraMessaggio(riepilogoFine);
+            return;
+        }
 
-    turnoPlayoff = 1;
-    turnoPlayout = 1;
-    vincitricePlayoff = null;
-    retrocessaPlayout = null;
+        turnoPlayoff = 1;
+        turnoPlayout = 1;
+        vincitricePlayoff = null;
+        retrocessaPlayout = null;
 
-    int posizione = cercaPosizione(stagione.nomeSquadraScelta);
-    spareggioManuale = "";
-    if (posizione >= 2 && posizione <= 5) {
-        spareggioManuale = "PLAYOFF";
-    } else if (posizione >= 13 && posizione <= 15) {
-        spareggioManuale = "PLAYOUT";
-    }
+        int posizione = cercaPosizione(stagione.nomeSquadraScelta);
+        spareggioManuale = "";
+        if (posizione >= 2 && posizione <= 5) {
+            spareggioManuale = "PLAYOFF";
+        } else if (posizione >= 13 && posizione <= 15) {
+            spareggioManuale = "PLAYOUT";
+        }
 
-    if (!spareggioManuale.equals("PLAYOFF")) {
-        simulaPlayoff(cronacaFine);
-    }
-    if (!spareggioManuale.equals("PLAYOUT")) {
-        simulaPlayout(cronacaFine);
-    }
-
-    if (spareggioManuale.equals("")) {
-        concludiCampionato();
-        return;
-    }
-
-    if (posizione == 13) {
-        giocaTurnoPlayout(cronacaFine);
-    }
-    mostraMessaggio("Campionato finito! Sei arrivato " + posizione + "ª: giocherai i "
-            + spareggioManuale + ".\nPremi \"prossima partita\" per giocare.");
-}
-
-private void giocaProssimoSpareggio() {
-    if (spareggioManuale.equals("")) {
-        mostraMessaggio("Il campionato è finito!");
-        return;
-    }
-
-    StringBuilder cronacaTurno = new StringBuilder();
-    if (spareggioManuale.equals("PLAYOFF")) {
-        giocaTurnoPlayoff(cronacaTurno);
-    } else {
-        giocaTurnoPlayout(cronacaTurno);
-    }
-    aggiornaSchermo();
-    lblNumeroGiornata.setText(spareggioManuale);
-    mostraMessaggio(cronacaTurno.toString());
-
-    String mia = stagione.nomeSquadraScelta;
-    boolean ancoraInGioco = false;
-    if (spareggioManuale.equals("PLAYOFF") && turnoPlayoff == 2) {
-        ancoraInGioco = mia.equals(finalista1.nome) || mia.equals(finalista2.nome);
-    }
-    if (spareggioManuale.equals("PLAYOUT") && turnoPlayout == 2) {
-        ancoraInGioco = mia.equals(sfidantePlayout.nome) || mia.equals(stagione.classifica.get(12).nome);
-    }
-
-    if (!ancoraInGioco) {
-        if (spareggioManuale.equals("PLAYOFF")) {
+        if (!spareggioManuale.equals("PLAYOFF")) {
             simulaPlayoff(cronacaFine);
-        } else {
+        }
+        if (!spareggioManuale.equals("PLAYOUT")) {
             simulaPlayout(cronacaFine);
         }
-        concludiCampionato();
-    }
-}
 
-private void concludiCampionato() {
-    String nome = stagione.nomeSquadraScelta;
-    int posizione = cercaPosizione(nome);
+        if (spareggioManuale.equals("")) {
+            concludiCampionato();
+            return;
+        }
 
-    String avviso = "";
-    if (posizione == 1) {
-        avviso = "COMPLIMENTI! Hai vinto il campionato e sei promosso!";
-    } else if (vincitricePlayoff != null && vincitricePlayoff.nome.equals(nome)) {
-        avviso = "COMPLIMENTI! Hai vinto i playoff e sei promosso!";
-    } else if (posizione == 16) {
-        avviso = "Sei arrivato ultimo: retrocedi direttamente.";
-    } else if (retrocessaPlayout != null && retrocessaPlayout.nome.equals(nome)) {
-        avviso = "Hai perso i playout: retrocedi.";
-    } else if (posizione >= 2 && posizione <= 5) {
-        avviso = "Sei stato eliminato dai playoff: resti in categoria.";
-    } else if (posizione >= 13 && posizione <= 15) {
-        avviso = "Ti sei salvato ai playout!";
+        if (posizione == 13) {
+            giocaTurnoPlayout(cronacaFine);
+        }
+        mostraMessaggio("Campionato finito! Sei arrivato " + posizione + "ª: giocherai i "
+                + spareggioManuale + ".\nPremi \"prossima partita\" per giocare.");
     }
 
-    spareggioManuale = "";
-    if (!avviso.equals("")) {
-        mostraMessaggio(avviso);
-    }
-}
+    private void giocaProssimoSpareggio() {
+        if (spareggioManuale.equals("")) {
+            mostraMessaggio(riepilogoFine);;
+            return;
+        }
 
-private void simulaPlayoff(StringBuilder cronaca) {
-    while (turnoPlayoff >= 1 && turnoPlayoff < 3) {
-        giocaTurnoPlayoff(cronaca);
-    }
-}
-
-private void simulaPlayout(StringBuilder cronaca) {
-    while (turnoPlayout >= 1 && turnoPlayout < 3) {
-        giocaTurnoPlayout(cronaca);
-    }
-}
-
-private void giocaTurnoPlayoff(StringBuilder cronaca) {
-    if (turnoPlayoff == 1) {
-        Squadra seconda = stagione.classifica.get(1);
-        Squadra terza = stagione.classifica.get(2);
-        Squadra quarta = stagione.classifica.get(3);
-        Squadra quinta = stagione.classifica.get(4);
-
-        cronaca.append("PLAYOFF - Semifinali\n");
-        finalista1 = giocaSfidaSecca(seconda, quinta, cronaca);
-        finalista2 = giocaSfidaSecca(terza, quarta, cronaca);
-        cronaca.append("\n");
-        turnoPlayoff = 2;
-    } else if (turnoPlayoff == 2) {
-        cronaca.append("PLAYOFF - Finale\n");
-        if (cercaPosizione(finalista1.nome) < cercaPosizione(finalista2.nome)) {
-            vincitricePlayoff = giocaSfidaSecca(finalista1, finalista2, cronaca);
+        StringBuilder cronacaTurno = new StringBuilder();
+        if (spareggioManuale.equals("PLAYOFF")) {
+            giocaTurnoPlayoff(cronacaTurno);
         } else {
-            vincitricePlayoff = giocaSfidaSecca(finalista2, finalista1, cronaca);
+            giocaTurnoPlayout(cronacaTurno);
         }
-        cronaca.append("Promossa dai playoff: ").append(vincitricePlayoff.nome).append("\n\n");
-        turnoPlayoff = 3;
+        aggiornaSchermo();
+        lblNumeroGiornata.setText(spareggioManuale);
+        mostraMessaggio(cronacaTurno.toString());
+
+        String mia = stagione.nomeSquadraScelta;
+        boolean ancoraInGioco = false;
+        if (spareggioManuale.equals("PLAYOFF") && turnoPlayoff == 2) {
+            ancoraInGioco = mia.equals(finalista1.nome) || mia.equals(finalista2.nome);
+        }
+        if (spareggioManuale.equals("PLAYOUT") && turnoPlayout == 2) {
+            ancoraInGioco = mia.equals(sfidantePlayout.nome) || mia.equals(stagione.classifica.get(12).nome);
+        }
+
+        if (!ancoraInGioco) {
+            if (spareggioManuale.equals("PLAYOFF")) {
+                simulaPlayoff(cronacaFine);
+            } else {
+                simulaPlayout(cronacaFine);
+            }
+            concludiCampionato();
+        }
     }
-}
 
-private void giocaTurnoPlayout(StringBuilder cronaca) {
-    Squadra tredicesima = stagione.classifica.get(12);
-    Squadra quattordicesima = stagione.classifica.get(13);
-    Squadra quindicesima = stagione.classifica.get(14);
-    Squadra sedicesima = stagione.classifica.get(15);
+    private void concludiCampionato() {
+        String nome = stagione.nomeSquadraScelta;
+        int posizione = cercaPosizione(nome);
 
-    if (turnoPlayout == 1) {
-        cronaca.append("PLAYOUT - 14ª contro 15ª\n");
-        Squadra salva = giocaSfidaSecca(quattordicesima, quindicesima, cronaca);
-        sfidantePlayout = quattordicesima;
-        if (salva == quattordicesima) {
-            sfidantePlayout = quindicesima;
+        String avviso = "";
+        if (posizione == 1) {
+            avviso = "COMPLIMENTI! Hai vinto il campionato e sei promosso!";
+        } else if (vincitricePlayoff != null && vincitricePlayoff.nome.equals(nome)) {
+            avviso = "COMPLIMENTI! Hai vinto i playoff e sei promosso!";
+        } else if (posizione == 16) {
+            avviso = "Sei arrivato ultimo: retrocedi direttamente.";
+        } else if (retrocessaPlayout != null && retrocessaPlayout.nome.equals(nome)) {
+            avviso = "Hai perso i playout: retrocedi.";
+        } else if (posizione >= 2 && posizione <= 5) {
+            avviso = "Sei stato eliminato dai playoff: resti in categoria.";
+        } else if (posizione >= 13 && posizione <= 15) {
+            avviso = "Ti sei salvato ai playout!";
         }
-        cronaca.append("\n");
-        turnoPlayout = 2;
-    } else if (turnoPlayout == 2) {
-        cronaca.append("PLAYOUT - spareggio salvezza\n");
-        Squadra vincitrice = giocaSfidaSecca(tredicesima, sfidantePlayout, cronaca);
-        retrocessaPlayout = tredicesima;
-        if (vincitrice == tredicesima) {
-            retrocessaPlayout = sfidantePlayout;
+
+        riepilogoFine = cronacaFine.toString() + avviso;
+        spareggioManuale = "";
+        mostraMessaggio(cronacaFine.toString()); // riepilogo di playoff e playout
+        if (!avviso.equals("")) {
+            mostraMessaggio(avviso);
         }
-        cronaca.append("retrocesse: ").append(sedicesima.nome).append(" (diretta) e ")
-               .append(retrocessaPlayout.nome).append(" (playout)\n\n");
-        turnoPlayout = 3;
     }
-}
 
-private Squadra giocaSfidaSecca(Squadra casa, Squadra ospite, StringBuilder cronaca) {
-    int forzaCasa = (casa.forza > 0) ? casa.forza : 75;
-    int forzaOspite = (ospite.forza > 0) ? ospite.forza : 75;
+    private void simulaPlayoff(StringBuilder cronaca) {
+        while (turnoPlayoff >= 1 && turnoPlayoff < 3) {
+            giocaTurnoPlayoff(cronaca);
+        }
+    }
 
-    int golCasa = calcolaGol(forzaCasa, forzaOspite, true);
-    int golOspite = calcolaGol(forzaOspite, forzaCasa, false);
+    private void simulaPlayout(StringBuilder cronaca) {
+        while (turnoPlayout >= 1 && turnoPlayout < 3) {
+            giocaTurnoPlayout(cronaca);
+        }
+    }
 
-    cronaca.append(casa.nome).append(" ").append(golCasa).append(" - ")
-           .append(golOspite).append(" ").append(ospite.nome);
+    private void giocaTurnoPlayoff(StringBuilder cronaca) {
+        if (turnoPlayoff == 1) {
+            Squadra seconda = stagione.classifica.get(1);
+            Squadra terza = stagione.classifica.get(2);
+            Squadra quarta = stagione.classifica.get(3);
+            Squadra quinta = stagione.classifica.get(4);
 
-    Squadra vincitrice;
-    if (golCasa > golOspite) {
-        vincitrice = casa;
-    } else if (golCasa < golOspite) {
-        vincitrice = ospite;
-    } else { //rigori 50%
-        if (Math.random() < 0.5) {
+            cronaca.append("PLAYOFF - Semifinali\n");
+            finalista1 = giocaSfidaSecca(seconda, quinta, cronaca);
+            finalista2 = giocaSfidaSecca(terza, quarta, cronaca);
+            cronaca.append("\n");
+            turnoPlayoff = 2;
+        } else if (turnoPlayoff == 2) {
+            cronaca.append("PLAYOFF - Finale\n");
+            if (cercaPosizione(finalista1.nome) < cercaPosizione(finalista2.nome)) {
+                vincitricePlayoff = giocaSfidaSecca(finalista1, finalista2, cronaca);
+            } else {
+                vincitricePlayoff = giocaSfidaSecca(finalista2, finalista1, cronaca);
+            }
+            cronaca.append("Promossa dai playoff: ").append(vincitricePlayoff.nome).append("\n\n");
+            turnoPlayoff = 3;
+        }
+    }
+
+    private void giocaTurnoPlayout(StringBuilder cronaca) {
+        Squadra tredicesima = stagione.classifica.get(12);
+        Squadra quattordicesima = stagione.classifica.get(13);
+        Squadra quindicesima = stagione.classifica.get(14);
+        Squadra sedicesima = stagione.classifica.get(15);
+
+        if (turnoPlayout == 1) {
+            cronaca.append("PLAYOUT - 14ª contro 15ª\n");
+            Squadra salva = giocaSfidaSecca(quattordicesima, quindicesima, cronaca);
+            sfidantePlayout = quattordicesima;
+            if (salva == quattordicesima) {
+                sfidantePlayout = quindicesima;
+            }
+            cronaca.append("\n");
+            turnoPlayout = 2;
+        } else if (turnoPlayout == 2) {
+            cronaca.append("PLAYOUT - spareggio salvezza\n");
+            Squadra vincitrice = giocaSfidaSecca(tredicesima, sfidantePlayout, cronaca);
+            retrocessaPlayout = tredicesima;
+            if (vincitrice == tredicesima) {
+                retrocessaPlayout = sfidantePlayout;
+            }
+            cronaca.append("retrocesse: ").append(sedicesima.nome).append(" (diretta) e ")
+                    .append(retrocessaPlayout.nome).append(" (playout)\n\n");
+            turnoPlayout = 3;
+        }
+    }
+
+    private Squadra giocaSfidaSecca(Squadra casa, Squadra ospite, StringBuilder cronaca) {
+        int forzaCasa = (casa.forza > 0) ? casa.forza : 75;
+        int forzaOspite = (ospite.forza > 0) ? ospite.forza : 75;
+
+        int golCasa = calcolaGol(forzaCasa, forzaOspite, true);
+        int golOspite = calcolaGol(forzaOspite, forzaCasa, false);
+
+        cronaca.append(casa.nome).append(" ").append(golCasa).append(" - ")
+                .append(golOspite).append(" ").append(ospite.nome);
+
+        Squadra vincitrice;
+        if (golCasa > golOspite) {
             vincitrice = casa;
-        } else {
+        } else if (golCasa < golOspite) {
             vincitrice = ospite;
+        } else { //rigori 50%
+            if (Math.random() < 0.5) {
+                vincitrice = casa;
+            } else {
+                vincitrice = ospite;
+            }
+            cronaca.append(" (ai rigori vince ").append(vincitrice.nome).append(")");
         }
-        cronaca.append(" (ai rigori vince ").append(vincitrice.nome).append(")");
-    }
-    cronaca.append("\n");
+        cronaca.append("\n");
 
-    if (casa.nome.equals(stagione.nomeSquadraScelta) || ospite.nome.equals(stagione.nomeSquadraScelta)) {
-        Partita p = new Partita();
-        p.giornata = "spareggio";
-        p.idCasa = casa.id;
-        p.squadraCasa = casa.nome;
-        p.idOspite = ospite.id;
-        p.squadraOspite = ospite.nome;
-        p.golCasa = golCasa;
-        p.golOspite = golOspite;
-        p.giocata = true;
-        stagione.ultimaPartita = p;
+        if (casa.nome.equals(stagione.nomeSquadraScelta) || ospite.nome.equals(stagione.nomeSquadraScelta)) {
+            Partita p = new Partita();
+            p.giornata = "spareggio";
+            p.idCasa = casa.id;
+            p.squadraCasa = casa.nome;
+            p.idOspite = ospite.id;
+            p.squadraOspite = ospite.nome;
+            p.golCasa = golCasa;
+            p.golOspite = golOspite;
+            p.giocata = true;
+            stagione.ultimaPartita = p;
+        }
+        return vincitrice;
     }
-    return vincitrice;
-}
 //fine issue #15  (correzione #21)  
-    
-    
-    
-    
-    
+
     /**
      * @param args the command line arguments
      */

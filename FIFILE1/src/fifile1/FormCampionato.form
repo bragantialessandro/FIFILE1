@@ -132,6 +132,9 @@
               <Dimension value="[135, 35]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnIniziaActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnProssimaPartita">
           <Properties>
@@ -140,6 +143,9 @@
               <Dimension value="[165, 35]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnProssimaPartitaActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnCaricaFile">
           <Properties>
@@ -148,6 +154,9 @@
               <Dimension value="[135, 35]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCaricaFileActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnSalvaPercorso">
           <Properties>
@@ -156,6 +165,9 @@
               <Dimension value="[150, 35]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSalvaPercorsoActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="lblLogoSquadraScelta">
           <Properties>

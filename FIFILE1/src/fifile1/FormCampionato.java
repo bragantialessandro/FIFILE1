@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package fifile1;
+import com.google.gson.Gson;
 
 /**
  *
@@ -11,7 +12,8 @@ package fifile1;
 public class FormCampionato extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormCampionato.class.getName());
-
+    private Gson gson = new com.google.gson.Gson();
+    private StatoStagione stagione = new StatoStagione();
     /**
      * Creates new form FormCampionato
      */
@@ -57,15 +59,19 @@ public class FormCampionato extends javax.swing.JFrame {
 
         btnInizia.setText("inizia");
         btnInizia.setPreferredSize(new java.awt.Dimension(135, 35));
+        btnInizia.addActionListener(this::btnIniziaActionPerformed);
 
         btnProssimaPartita.setText("prossima partita");
         btnProssimaPartita.setPreferredSize(new java.awt.Dimension(165, 35));
+        btnProssimaPartita.addActionListener(this::btnProssimaPartitaActionPerformed);
 
         btnCaricaFile.setText("carica file");
         btnCaricaFile.setPreferredSize(new java.awt.Dimension(135, 35));
+        btnCaricaFile.addActionListener(this::btnCaricaFileActionPerformed);
 
         btnSalvaPercorso.setText("salva percorso");
         btnSalvaPercorso.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnSalvaPercorso.addActionListener(this::btnSalvaPercorsoActionPerformed);
 
         lblLogoSquadraScelta.setMinimumSize(new java.awt.Dimension(90, 90));
         lblLogoSquadraScelta.setPreferredSize(new java.awt.Dimension(107, 107));
@@ -252,6 +258,88 @@ public class FormCampionato extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnIniziaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniziaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnIniziaActionPerformed
+
+    private void btnProssimaPartitaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProssimaPartitaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnProssimaPartitaActionPerformed
+
+    private void btnCaricaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCaricaFileActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCaricaFileActionPerformed
+
+    private void btnSalvaPercorsoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvaPercorsoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSalvaPercorsoActionPerformed
+//metodi privati
+    
+  //issue #9
+  private void caricaCalendarioAutomatico() {
+    // Prova nella cartella del progetto, poi in quella sopra
+    if (!deserializzaCalendario("Calendario.json") && !deserializzaCalendario("../Calendario.json")) {
+        mostraMessaggio("calendario non trovato");
+    }
+}
+
+private void caricaFileJson() {
+    java.awt.FileDialog finestra = new java.awt.FileDialog(this, "scegli il file delle SQUADRE", java.awt.FileDialog.LOAD);
+    finestra.setVisible(true);
+
+    if (finestra.getFile() == null) {
+        return; // annullato
+    }
+    deserializzaSquadre(finestra.getDirectory() + finestra.getFile());
+
+    if (stagione.calendario.isEmpty()) {
+        caricaCalendarioAutomatico();
+    }
+
+    azzeraCampionato();
+    popolaTendinaSquadre();
+    lblRisultatoCasa.setText("-");
+    lblRisultatoOspiti.setText("-");
+    aggiornaSchermo();
+}
+
+private void deserializzaSquadre(String percorso) {
+    try (java.io.FileReader lettore = new java.io.FileReader(percorso)) {
+        Squadra[] squadre = gson.fromJson(lettore, Squadra[].class);
+
+        stagione.classifica.clear();
+        for (Squadra s : squadre) {
+            stagione.classifica.add(s);
+        }
+    } catch (Exception e) {
+        mostraMessaggio("errore lettura Squadre: " + e.getMessage());
+    }
+}
+
+// Restituisce true se il calendario è stato letto, false se il file non c'è o non è valido
+private boolean deserializzaCalendario(String percorso) {
+    try (java.io.FileReader lettore = new java.io.FileReader(percorso)) {
+        Partita[] partite = gson.fromJson(lettore, Partita[].class);
+
+        stagione.calendario.clear();
+        for (Partita p : partite) {
+            stagione.calendario.add(p);
+        }
+        return true;
+    } catch (Exception e) {
+        return false;
+    }
+}
+//fine issue #9
+
+
+    
+    
+    
+    
+    
+    
+    
     /**
      * @param args the command line arguments
      */

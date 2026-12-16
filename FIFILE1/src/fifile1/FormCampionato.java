@@ -656,79 +656,172 @@ private void salvaFile() {
     }
 }
 //fine issue #14    
-//inizio issue #15
+//inizio issue #15 (correzione #21)
 private boolean campionatoFinito = false;
+private String spareggioManuale = ""; // "", "PLAYOFF" o "PLAYOUT": quello che gioco io a mano
+private StringBuilder cronacaFine = new StringBuilder();
+
+private int turnoPlayoff = 0; // 0 non iniziato, 1 semifinali, 2 finale, 3 finito
+private Squadra finalista1;
+private Squadra finalista2;
+private Squadra vincitricePlayoff;
+
+private int turnoPlayout = 0; // 0 non iniziato, 1 14ª-15ª, 2 spareggio con la 13ª, 3 finito
+private Squadra sfidantePlayout;
+private Squadra retrocessaPlayout;
 
 private void gestisciFineCampionato() {
     if (campionatoFinito) {
-        mostraMessaggio("Il campionato è finito!");
+        giocaProssimoSpareggio();
         return;
     }
     campionatoFinito = true;
-    aggiornaSchermo(); // la classifica finale si vede sotto il messaggio
+    aggiornaSchermo(); 
+    cronacaFine = new StringBuilder();
+    cronacaFine.append("CAMPIONATO FINITO\n");
+    cronacaFine.append("Promossa direttamente: ").append(stagione.classifica.get(0).nome).append("\n\n");
 
-    StringBuilder cronaca = new StringBuilder();
-    cronaca.append("CAMPIONATO FINITO\n");
-    cronaca.append("Promossa direttamente: ").append(stagione.classifica.get(0).nome).append("\n\n");
-
-    // I playoff e i playout si fanno solo con le 16 squadre
-    if (stagione.classifica.size() >= 16) {
-        simulaPlayoff(cronaca);
-        simulaPlayout(cronaca);
+    if (stagione.classifica.size() < 16) {
+        mostraMessaggio("Il campionato è finito!");
+        return;
     }
-    mostraMessaggio(cronaca.toString());
+
+    turnoPlayoff = 1;
+    turnoPlayout = 1;
+    vincitricePlayoff = null;
+    retrocessaPlayout = null;
+
+    int posizione = cercaPosizione(stagione.nomeSquadraScelta);
+    spareggioManuale = "";
+    if (posizione >= 2 && posizione <= 5) {
+        spareggioManuale = "PLAYOFF";
+    } else if (posizione >= 13 && posizione <= 15) {
+        spareggioManuale = "PLAYOUT";
+    }
+
+    if (!spareggioManuale.equals("PLAYOFF")) {
+        simulaPlayoff(cronacaFine);
+    }
+    if (!spareggioManuale.equals("PLAYOUT")) {
+        simulaPlayout(cronacaFine);
+    }
+
+    if (spareggioManuale.equals("")) {
+        concludiCampionato();
+        return;
+    }
+
+    if (posizione == 13) {
+        giocaTurnoPlayout(cronacaFine);
+    }
+    mostraMessaggio("Campionato finito! Sei arrivato " + posizione + "ª: giocherai i "
+            + spareggioManuale + ".\nPremi \"prossima partita\" per giocare.");
 }
 
-// Playoff tra la 2ª e la 5ª: semifinali 2ª-5ª e 3ª-4ª, poi finale
-private void simulaPlayoff(StringBuilder cronaca) {
-    Squadra seconda = stagione.classifica.get(1);
-    Squadra terza = stagione.classifica.get(2);
-    Squadra quarta = stagione.classifica.get(3);
-    Squadra quinta = stagione.classifica.get(4);
+private void giocaProssimoSpareggio() {
+    if (spareggioManuale.equals("")) {
+        mostraMessaggio("Il campionato è finito!");
+        return;
+    }
 
-    cronaca.append("PLAYOFF - Semifinali\n");
-    Squadra finalista1 = giocaSfidaSecca(seconda, quinta, cronaca);
-    Squadra finalista2 = giocaSfidaSecca(terza, quarta, cronaca);
-
-    // In casa gioca la meglio classificata
-    cronaca.append("PLAYOFF - Finale\n");
-    Squadra vincitrice;
-    if (cercaPosizione(finalista1.nome) < cercaPosizione(finalista2.nome)) {
-        vincitrice = giocaSfidaSecca(finalista1, finalista2, cronaca);
+    StringBuilder cronacaTurno = new StringBuilder();
+    if (spareggioManuale.equals("PLAYOFF")) {
+        giocaTurnoPlayoff(cronacaTurno);
     } else {
-        vincitrice = giocaSfidaSecca(finalista2, finalista1, cronaca);
+        giocaTurnoPlayout(cronacaTurno);
     }
-    cronaca.append("Promossa dai playoff: ").append(vincitrice.nome).append("\n\n");
+    aggiornaSchermo();
+    lblNumeroGiornata.setText(spareggioManuale);
+    mostraMessaggio(cronacaTurno.toString());
+
+    String mia = stagione.nomeSquadraScelta;
+    boolean ancoraInGioco = false;
+    if (spareggioManuale.equals("PLAYOFF") && turnoPlayoff == 2) {
+        ancoraInGioco = mia.equals(finalista1.nome) || mia.equals(finalista2.nome);
+    }
+    if (spareggioManuale.equals("PLAYOUT") && turnoPlayout == 2) {
+        ancoraInGioco = mia.equals(sfidantePlayout.nome) || mia.equals(stagione.classifica.get(12).nome);
+    }
+
+    if (!ancoraInGioco) {
+        if (spareggioManuale.equals("PLAYOFF")) {
+            simulaPlayoff(cronacaFine);
+        } else {
+            simulaPlayout(cronacaFine);
+        }
+        concludiCampionato();
+    }
 }
 
-// Playout tra la 13ª e la 15ª: la 16ª retrocede direttamente
+private void concludiCampionato() {
+    spareggioManuale = "";
+    mostraMessaggio("Il campionato è finito!");
+}
+
+private void simulaPlayoff(StringBuilder cronaca) {
+    while (turnoPlayoff >= 1 && turnoPlayoff < 3) {
+        giocaTurnoPlayoff(cronaca);
+    }
+}
+
 private void simulaPlayout(StringBuilder cronaca) {
+    while (turnoPlayout >= 1 && turnoPlayout < 3) {
+        giocaTurnoPlayout(cronaca);
+    }
+}
+
+private void giocaTurnoPlayoff(StringBuilder cronaca) {
+    if (turnoPlayoff == 1) {
+        Squadra seconda = stagione.classifica.get(1);
+        Squadra terza = stagione.classifica.get(2);
+        Squadra quarta = stagione.classifica.get(3);
+        Squadra quinta = stagione.classifica.get(4);
+
+        cronaca.append("PLAYOFF - Semifinali\n");
+        finalista1 = giocaSfidaSecca(seconda, quinta, cronaca);
+        finalista2 = giocaSfidaSecca(terza, quarta, cronaca);
+        cronaca.append("\n");
+        turnoPlayoff = 2;
+    } else if (turnoPlayoff == 2) {
+        cronaca.append("PLAYOFF - Finale\n");
+        if (cercaPosizione(finalista1.nome) < cercaPosizione(finalista2.nome)) {
+            vincitricePlayoff = giocaSfidaSecca(finalista1, finalista2, cronaca);
+        } else {
+            vincitricePlayoff = giocaSfidaSecca(finalista2, finalista1, cronaca);
+        }
+        cronaca.append("Promossa dai playoff: ").append(vincitricePlayoff.nome).append("\n\n");
+        turnoPlayoff = 3;
+    }
+}
+
+private void giocaTurnoPlayout(StringBuilder cronaca) {
     Squadra tredicesima = stagione.classifica.get(12);
     Squadra quattordicesima = stagione.classifica.get(13);
     Squadra quindicesima = stagione.classifica.get(14);
     Squadra sedicesima = stagione.classifica.get(15);
 
-    // 14ª contro 15ª: chi perde sfida la 13ª
-    cronaca.append("PLAYOUT - 14ª contro 15ª\n");
-    Squadra salva = giocaSfidaSecca(quattordicesima, quindicesima, cronaca);
-    Squadra sfidante = quattordicesima;
-    if (salva == quattordicesima) {
-        sfidante = quindicesima;
+    if (turnoPlayout == 1) {
+        cronaca.append("PLAYOUT - 14ª contro 15ª\n");
+        Squadra salva = giocaSfidaSecca(quattordicesima, quindicesima, cronaca);
+        sfidantePlayout = quattordicesima;
+        if (salva == quattordicesima) {
+            sfidantePlayout = quindicesima;
+        }
+        cronaca.append("\n");
+        turnoPlayout = 2;
+    } else if (turnoPlayout == 2) {
+        cronaca.append("PLAYOUT - spareggio salvezza\n");
+        Squadra vincitrice = giocaSfidaSecca(tredicesima, sfidantePlayout, cronaca);
+        retrocessaPlayout = tredicesima;
+        if (vincitrice == tredicesima) {
+            retrocessaPlayout = sfidantePlayout;
+        }
+        cronaca.append("retrocesse: ").append(sedicesima.nome).append(" (diretta) e ")
+               .append(retrocessaPlayout.nome).append(" (playout)\n\n");
+        turnoPlayout = 3;
     }
-
-    // chi perde questa sfida retrocede
-    cronaca.append("PLAYOUT - spareggio salvezza\n");
-    Squadra vincitrice = giocaSfidaSecca(tredicesima, sfidante, cronaca);
-    Squadra retrocessa = tredicesima;
-    if (vincitrice == tredicesima) {
-        retrocessa = sfidante;
-    }
-
-    cronaca.append("Retrocesse: ").append(sedicesima.nome).append(" (diretta) e ")
-           .append(retrocessa.nome).append(" (playout)");
 }
 
-// Partita a eliminazione diretta: restituisce la squadra che passa il turno
 private Squadra giocaSfidaSecca(Squadra casa, Squadra ospite, StringBuilder cronaca) {
     int forzaCasa = (casa.forza > 0) ? casa.forza : 75;
     int forzaOspite = (ospite.forza > 0) ? ospite.forza : 75;
@@ -744,8 +837,7 @@ private Squadra giocaSfidaSecca(Squadra casa, Squadra ospite, StringBuilder cron
         vincitrice = casa;
     } else if (golCasa < golOspite) {
         vincitrice = ospite;
-    } else {
-        // Pareggio: decidono i rigori (50 e 50)
+    } else { //rigori 50%
         if (Math.random() < 0.5) {
             vincitrice = casa;
         } else {
@@ -754,9 +846,22 @@ private Squadra giocaSfidaSecca(Squadra casa, Squadra ospite, StringBuilder cron
         cronaca.append(" (ai rigori vince ").append(vincitrice.nome).append(")");
     }
     cronaca.append("\n");
+
+    if (casa.nome.equals(stagione.nomeSquadraScelta) || ospite.nome.equals(stagione.nomeSquadraScelta)) {
+        Partita p = new Partita();
+        p.giornata = "spareggio";
+        p.idCasa = casa.id;
+        p.squadraCasa = casa.nome;
+        p.idOspite = ospite.id;
+        p.squadraOspite = ospite.nome;
+        p.golCasa = golCasa;
+        p.golOspite = golOspite;
+        p.giocata = true;
+        stagione.ultimaPartita = p;
+    }
     return vincitrice;
 }
-//fine issue #15    
+//fine issue #15  (correzione #21)  
     
     
     

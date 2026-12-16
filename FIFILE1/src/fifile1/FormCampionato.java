@@ -439,6 +439,83 @@ private int calcolaGol(int forzaMia, int forzaAvversario, boolean inCasa) {
     return gol;
 }
 //fine issue #11
+//inizio issue #12
+private void calcolaClassifica() {
+    // 1. Azzera le statistiche di tutte le squadre
+    for (Squadra s : stagione.classifica) {
+        s.punti = 0;
+        s.giocate = 0;
+        s.vinte = 0;
+        s.pareggiate = 0;
+        s.perse = 0;
+        s.golFatti = 0;
+        s.golSubiti = 0;
+    }
+
+    // 2. Ricalcola tutto dalle partite giocate
+    for (Partita p : stagione.calendario) {
+        if (!p.giocata) {
+            continue;
+        }
+        Squadra casa = cercaSquadra(p.idCasa, p.squadraCasa);
+        Squadra ospite = cercaSquadra(p.idOspite, p.squadraOspite);
+        if (casa == null || ospite == null) {
+            continue;
+        }
+
+        casa.giocate++;
+        ospite.giocate++;
+        casa.golFatti += p.golCasa;
+        casa.golSubiti += p.golOspite;
+        ospite.golFatti += p.golOspite;
+        ospite.golSubiti += p.golCasa;
+
+        if (p.golCasa > p.golOspite) {
+            casa.vinte++;
+            casa.punti += 3;
+            ospite.perse++;
+        } else if (p.golCasa < p.golOspite) {
+            ospite.vinte++;
+            ospite.punti += 3;
+            casa.perse++;
+        } else {
+            casa.pareggiate++;
+            ospite.pareggiate++;
+            casa.punti++;
+            ospite.punti++;
+        }
+    }
+
+    // 3. Ordina: punti decrescenti, a pari punti differenza reti decrescente
+    stagione.classifica.sort((a, b) -> {
+        if (a.punti != b.punti) {
+            return b.punti - a.punti;
+        }
+        return (b.golFatti - b.golSubiti) - (a.golFatti - a.golSubiti);
+    });
+}
+
+private Squadra cercaSquadra(String id, String nome) {
+    for (Squadra s : stagione.classifica) {
+        if (id != null && id.equals(s.id)) {
+            return s;
+        }
+        if (nome != null && nome.equalsIgnoreCase(s.nome)) {
+            return s;
+        }
+    }
+    return null;
+}
+
+private int cercaPosizione(String nomeSquadra) {
+    for (int i = 0; i < stagione.classifica.size(); i++) {
+        if (stagione.classifica.get(i).nome.equals(nomeSquadra)) {
+            return i + 1; // posizione in classifica: 1 = prima
+        }
+    }
+    return -1;
+}
+//fine issue #12
 
     
     

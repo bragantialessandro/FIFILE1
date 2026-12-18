@@ -1,18 +1,18 @@
 [
-  { "id": "1", "nome": "Calzolaro", "forza": 73 },
-  { "id": "2", "nome": "Capocavallo", "forza": 70 },
+  { "id": "1", "nome": "Calzolaro", "forza": 77 },
+  { "id": "2", "nome": "Capocavallo", "forza": 74 },
   { "id": "3", "nome": "Casa del Diavolo", "forza": 79 },
   { "id": "4", "nome": "Castel del Piano", "forza": 84 },
-  { "id": "5", "nome": "Citta di Castello", "forza": 88 },
-  { "id": "6", "nome": "Deruta San Nicolo", "forza": 72 },
-  { "id": "7", "nome": "Lama", "forza": 86 },
+  { "id": "5", "nome": "Citta di Castello", "forza": 85 },
+  { "id": "6", "nome": "Deruta San Nicolo", "forza": 78 },
+  { "id": "7", "nome": "Lama", "forza": 84 },
   { "id": "8", "nome": "Mantignana Montemalbe", "forza": 78 },
   { "id": "9", "nome": "Marra San Feliciano", "forza": 77 },
   { "id": "10", "nome": "Nestor", "forza": 85 },
-  { "id": "11", "nome": "Pontevalleceppi Ripa", "forza": 83 },
+  { "id": "11", "nome": "Pontevalleceppi Ripa", "forza": 85 },
   { "id": "12", "nome": "Santa Sabina", "forza": 76 },
   { "id": "13", "nome": "Selci Nardi", "forza": 80 },
-  { "id": "14", "nome": "Tuoro", "forza": 71 },
+  { "id": "14", "nome": "Tuoro", "forza": 76 },
   { "id": "15", "nome": "Ventinella", "forza": 82 },
-  { "id": "16", "nome": "Virtus Sangiustino", "forza": 74 }
+  { "id": "16", "nome": "Virtus Sangiustino", "forza": 78 }
 ]
